@@ -325,7 +325,7 @@ dialog p{color:var(--muted)}
 .intelligence{margin-top:clamp(2rem,5vw,4rem)}
 .intelligence .eyebrow{margin-bottom:.45rem}
 .intelligence h3{margin-bottom:clamp(.95rem,2vw,1.35rem);font-size:clamp(1.35rem,3vw,1.95rem)}
-.intelligence-map{position:relative;isolation:isolate;margin:0;border-block:1px solid #ccd3c9;background:radial-gradient(ellipse at 50% 45%,#e4e4e2,transparent 72%),radial-gradient(circle,#ccccc9 1px,transparent 1px) 0 0 / 17px 17px,#f0f0ee}
+.intelligence-map{position:relative;isolation:isolate;margin:0;border-block:1px solid #ccd3c9;background:#f0f0ee}
 .intelligence-map h4{margin:0;font-size:.91rem;line-height:1.3}
 .intelligence-map p{margin:0;color:#505a50;font-size:.78rem;line-height:1.4}
 .intelligence-amount{display:block;font-size:clamp(1.9rem,3.3vw,2.7rem);font-weight:750;line-height:1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
@@ -409,12 +409,14 @@ dialog p{color:var(--muted)}
 .intelligence-coin-stack .intelligence-coin{z-index:1;margin:0}
 @media(min-width:1000px){
 .intelligence-map{border:0;background:none}
-.intelligence-map::before{content:"";position:absolute;z-index:-2;inset:0 13.5%;border:1px solid #d0d0cd;border-radius:8px;background:radial-gradient(ellipse at 50% 45%,#e4e4e2,transparent 72%),radial-gradient(circle,#ccccc9 1px,transparent 1px) 0 0 / 17px 17px,#f0f0ee}
+.intelligence-map::before{content:"";position:absolute;z-index:-2;inset:0 13.5%;border:1px solid #d0d0cd;border-radius:8px;background:#f0f0ee}
 .intelligence-spend,.intelligence-revenue{top:98px}
 .intelligence-spend .intelligence-coin,.intelligence-revenue .intelligence-coin-stack{margin-inline:auto}
 }
 
-.engine-economics:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1rem;max-width:53rem;margin:1rem auto 0;padding:1rem;border:1px solid var(--rule);border-radius:8px;background:#f0f0ee}
+.engine-calculator{max-width:53rem;margin:.75rem auto 0}
+.engine-calculator summary{width:fit-content;padding:.35rem .55rem;border:1px solid var(--rule);border-radius:6px;background:#f0f0ee;font-size:.82rem;font-weight:700;cursor:pointer}
+.engine-economics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem 1rem;margin:.5rem 0 0;padding:.7rem;border:1px solid var(--rule);border-radius:8px;background:#f0f0ee}
 .engine-economics label,.engine-economics dt{display:block;font-size:.8rem;font-weight:700}
 .engine-economics input{width:100%;min-width:0;min-height:36px;margin:.25rem 0 0;accent-color:#615039}
 .engine-economics input[type=number]{padding:.25rem .45rem;border:1px solid #a3a9a1;border-radius:5px;background:#fff;color:inherit;font:inherit}
@@ -427,20 +429,14 @@ dialog p{color:var(--muted)}
 .intelligence-lifecycle-label b{display:inline-flex;align-items:center;gap:.24rem;font-weight:inherit}
 .intelligence-lifecycle-label svg{width:14px;height:14px;flex:none}
 .intelligence-crm small{display:block;color:#52675c;font-weight:550;font-size:.67rem;margin-top:.22rem}
-.intelligence-capture{font-size:.77rem;font-weight:680;text-align:center}
 @media(min-width:1000px){
-.intelligence-map .intelligence-crm{left:70.5%;top:46px;width:31%;height:167px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
+.intelligence-map .intelligence-crm{left:70.5%;top:46px;width:31%;height:130px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
 .intelligence-map .intelligence-crm h4{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.83rem}
 .intelligence-map .intelligence-crm img{width:21px;height:21px;margin:0}
-.intelligence-capture{position:absolute;left:49%;top:129px;transform:translateX(-50%);padding-top:19px}
-.intelligence-capture::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translateX(-50%)}
 }
 @media(max-width:600px){
-.engine-economics:not([hidden]),.engine-economics dl{grid-template-columns:1fr 1fr}
+.engine-economics,.engine-economics dl{grid-template-columns:1fr 1fr}
 .engine-economics > div:nth-child(3),.engine-economics dl > div:last-child{grid-column:1/-1}
-}
-@media(max-width:999px){
-.intelligence-capture{text-align:left;grid-column:1/-1;padding:0 0 .65rem 1rem;border-left:2px solid #779282}
 }
 
 
@@ -477,7 +473,8 @@ dialog p{color:var(--muted)}
 .intelligence:has([data-step="spot"][open]) .intelligence-map{--phase-start:56%;--phase-end:32%}
 .intelligence:has([data-step="fix"][open]) .intelligence-map{--phase-start:68%;--phase-end:22%}
 .intelligence:has([data-step="scale"][open]) .intelligence-map{--phase-start:78%;--phase-end:13.6%}
-.intelligence-map .intelligence-lifecycle-label{left:44%}
+.intelligence-map .intelligence-lifecycle-label{left:45%;top:20px;display:grid;gap:11px;justify-items:start}
+.intelligence-lifecycle-label b{padding-inline:.15rem}
 }
 @media(max-width:999px){
 .intelligence:has([data-step="capture"][open]) :is(.intelligence-demand,.intelligence-website),
@@ -678,8 +675,9 @@ THE SOFTWARE.
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M120 134H155 M155 134C170 134 170 90 189 90 M155 134C168 134 174 116 189 116 M155 134C168 134 174 142 189 142 M155 134C170 134 170 168 189 168 M155 134C170 134 170 194 189 194 M289 90C332 90 335 134 377 134 M289 116C328 116 344 134 377 134 M289 142C328 142 344 134 377 134 M289 168C332 168 335 134 377 134 M289 194C332 194 335 134 377 134 H1082 M1072 128l10 6-10 6"/>
-            <path class="lifecycle-route" d="M660 183h-14q-8 0-15 4t-15 4H410q-14 0-14-13v-7"/>
-            <path class="lifecycle-arrowhead" d="M391 177l5-6 5 6"/>
+            <path class="lifecycle-route" d="M660 60h-16q-12 0-20-12t-20-12H411q-15 0-15 15v69"/>
+            <path class="lifecycle-route" d="M660 83h-16q-12 0-20-12t-20-12H429q-15 0-15 15v24q0 10-6 16l-6 6"/>
+            <path class="lifecycle-arrowhead" d="m392 116 4 4 4-4m2-2v6h6"/>
             <path class="retention-route" d="M960 167v11q0 13-13 13h-88q-13 0-13-13v-11"/>
             <path class="retention-arrowhead" d="M841 173l5-6 5 6"/>
             <g class="intelligence-flow-dots">
@@ -710,12 +708,11 @@ THE SOFTWARE.
           <div class="intelligence-website">
             <h4>Website</h4>
           </div>
-          <div class="intelligence-capture">Lead capture</div>
           <div class="intelligence-crm">
             <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot CRM</h4>
             <small>Tracks website and sales conversions</small>
           </div>
-          <p class="intelligence-return-label intelligence-lifecycle-label" aria-label="HubSpot return channels to the website"><span aria-hidden="true">↶</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg>WhatsApp</b></p>
+          <p class="intelligence-return-label intelligence-lifecycle-label" aria-label="HubSpot return channels to the website"><span>Back to the website via</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg>WhatsApp</b></p>
           <ol class="intelligence-stages" role="list" aria-label="Illustrative sales journey">
             <li>Lead</li>
             <li>Opportunity</li>
@@ -726,28 +723,31 @@ THE SOFTWARE.
             <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Revenue</h4>
           </div>
         </figure>
-        <div class="engine-economics" hidden>
-          <div>
-            <label id="engine-spend-label" for="engine-spend">Monthly marketing spend (€)</label>
-            <input id="engine-spend" type="number" min="1" max="250000" step="any" value="50000" required>
-            <input id="engine-spend-slider" type="range" min="1" max="250000" step="any" value="50000" aria-labelledby="engine-spend-label">
+        <details class="engine-calculator" hidden>
+          <summary>Try your numbers</summary>
+          <div class="engine-economics">
+            <div>
+              <label id="engine-spend-label" for="engine-spend">Monthly marketing spend (€)</label>
+              <input id="engine-spend" type="number" min="1" max="250000" step="any" value="50000" required>
+              <input id="engine-spend-slider" type="range" min="1" max="250000" step="any" value="50000" aria-labelledby="engine-spend-label">
+            </div>
+            <div>
+              <label id="engine-customers-label" for="engine-customers">New customers per month</label>
+              <input id="engine-customers" type="number" min="0" max="100" step="1" value="10" required>
+              <input id="engine-customers-slider" type="range" min="0" max="100" step="1" value="10" aria-labelledby="engine-customers-label">
+            </div>
+            <div>
+              <label id="engine-ltv-label" for="engine-ltv">Lifetime revenue per customer (€)</label>
+              <input id="engine-ltv" type="number" min="0" max="100000" step="any" value="20000" required>
+              <input id="engine-ltv-slider" type="range" min="0" max="100000" step="any" value="20000" aria-labelledby="engine-ltv-label">
+            </div>
+            <dl>
+              <div><dt>Marketing spend per new customer</dt><dd><output id="engine-cost">€5,000</output></dd></div>
+              <div><dt>Lifetime revenue from these customers</dt><dd><output id="engine-cohort-revenue">€200,000</output></dd></div>
+              <div><dt>Revenue multiplier</dt><dd><output id="engine-return">4×</output><small>Lifetime revenue per €1 spent</small></dd></div>
+            </dl>
           </div>
-          <div>
-            <label id="engine-customers-label" for="engine-customers">New customers per month</label>
-            <input id="engine-customers" type="number" min="0" max="100" step="1" value="10" required>
-            <input id="engine-customers-slider" type="range" min="0" max="100" step="1" value="10" aria-labelledby="engine-customers-label">
-          </div>
-          <div>
-            <label id="engine-ltv-label" for="engine-ltv">Lifetime revenue per customer (€)</label>
-            <input id="engine-ltv" type="number" min="0" max="100000" step="any" value="20000" required>
-            <input id="engine-ltv-slider" type="range" min="0" max="100000" step="any" value="20000" aria-labelledby="engine-ltv-label">
-          </div>
-          <dl>
-            <div><dt>Marketing spend per new customer</dt><dd><output id="engine-cost">€5,000</output></dd></div>
-            <div><dt>Lifetime revenue from these customers</dt><dd><output id="engine-cohort-revenue">€200,000</output></dd></div>
-            <div><dt>Revenue multiplier</dt><dd><output id="engine-return">4×</output><small>Lifetime revenue per €1 spent</small></dd></div>
-          </dl>
-        </div>
+        </details>
         <section class="engine-walkthrough" aria-labelledby="walkthrough-title">
           <h3 id="walkthrough-title">How we improve the engine</h3>
           <div class="engine-walkthrough-steps">
@@ -1266,7 +1266,7 @@ THE SOFTWARE.
     });
   }
   updateEngineEconomics();
-  engineEconomics.hidden = false;
+  engineEconomics.closest('.engine-calculator').hidden = false;
 
   const engineMap = document.querySelector('.intelligence-map');
   const flowStart = document.querySelector('#intelligence-flow-start');
