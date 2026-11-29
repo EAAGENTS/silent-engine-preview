@@ -444,6 +444,15 @@ dialog p{color:var(--muted)}
   }
 }
 .packages .card .partner-cost-note{margin:0 0 .9rem}
+
+.intelligence-map .intelligence-return-label{grid-column:1/-1;padding:0 0 .65rem 1rem;border-left:2px solid #779282;color:#52675c;font-size:.72rem;font-weight:600}
+.intelligence-return-label span{margin-right:.35rem}
+.intelligence-routes .retention-route{stroke:#779282;stroke-width:1.4;stroke-dasharray:3 4}
+.intelligence-routes .retention-arrowhead{stroke:#779282;stroke-width:1.4}
+@media(min-width:1000px){
+.intelligence-map .intelligence-return-label{position:absolute;top:201px;left:75.25%;transform:translateX(-50%);padding:0;border:0;text-align:center;white-space:nowrap}
+.intelligence-return-label span{display:none}
+}
 </style>
 </head>
 <body id="top">
@@ -636,6 +645,8 @@ THE SOFTWARE.
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M120 134H155 M155 134C170 134 170 90 189 90 M155 134C168 134 174 116 189 116 M155 134C168 134 174 142 189 142 M155 134C170 134 170 168 189 168 M155 134C170 134 170 194 189 194 M289 90C332 90 335 134 377 134 M289 116C328 116 344 134 377 134 M289 142C328 142 344 134 377 134 M289 168C332 168 335 134 377 134 M289 194C332 194 335 134 377 134 H1082 M1072 128l10 6-10 6"/>
+            <path class="retention-route" d="M960 167v11q0 13-13 13h-88q-13 0-13-13v-11"/>
+            <path class="retention-arrowhead" d="M841 173l5-6 5 6"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
@@ -672,6 +683,7 @@ THE SOFTWARE.
             <li>Opportunity</li>
             <li>Won</li>
           </ol>
+          <p class="intelligence-return-label"><span aria-hidden="true">↶</span>Follow-up, renewals &amp; repeat sales</p>
           <div class="intelligence-revenue">
             <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Revenue</h4>
           </div>
