@@ -341,18 +341,15 @@ dialog p{color:var(--muted)}
 .intelligence-stages{margin:0;padding:0;list-style:none;font-size:.77rem;font-weight:680}
 .intelligence-stages li{line-height:1.2}
 .intelligence-revenue .intelligence-amount{color:#335944}
-.intelligence-data h4{color:#335944}
 .intelligence-routes{display:none}
 .intelligence-journey-dot{fill:#315c46}
-.intelligence-data-dot{fill:#a58349}
 @media(prefers-reduced-motion:reduce){.intelligence-flow-dots{display:none}}
 @media(min-width:1000px){
-.intelligence-map{height:306px}
+.intelligence-map{height:230px}
 .intelligence-routes{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .intelligence-routes path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .intelligence-routes .journey-route{stroke:#5d7968;stroke-width:2}
-.intelligence-routes .data-route{stroke:#617461;stroke-width:1.4;stroke-dasharray:3 5}
-.intelligence-spend,.intelligence-demand,.intelligence-website,.intelligence-crm,.intelligence-revenue,.intelligence-data,.intelligence-stages li{position:absolute}
+.intelligence-spend,.intelligence-demand,.intelligence-website,.intelligence-crm,.intelligence-revenue,.intelligence-stages li{position:absolute}
 .intelligence-spend{left:2.5%;top:105px;width:11%;text-align:center}
 .intelligence-demand{left:16.4%;top:49px}
 .intelligence-channels{margin-top:10px;gap:0}
@@ -366,9 +363,6 @@ dialog p{color:var(--muted)}
 .intelligence-stages li:nth-child(2){left:70.5%}
 .intelligence-stages li:nth-child(3){left:80%}
 .intelligence-revenue{right:1.75%;top:105px;width:10.5%;text-align:center}
-.intelligence-data{left:49%;top:224px;transform:translateX(-50%);width:32%;text-align:center}
-.intelligence-data h4{margin-top:15px}
-.intelligence-data::before{content:"";position:absolute;top:0;left:50%;width:7px;height:7px;border-radius:50%;background:#617461;transform:translateX(-50%)}
 }
 @media(max-width:999px){
 .intelligence-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.7rem;padding:1rem}
@@ -381,7 +375,6 @@ dialog p{color:var(--muted)}
 .intelligence-crm img{width:20px;height:20px;margin:0}
 .intelligence-stages{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem}
 .intelligence-stages li+li::before{content:"→";margin-inline-end:.45rem;color:#556c5b}
-.intelligence-data{margin-top:.85rem;padding-top:.65rem;border-top:1px dashed #7a8b78}
 .intelligence-map p{max-width:34ch}
 }
 
@@ -398,16 +391,8 @@ dialog p{color:var(--muted)}
 .founder-cta p{margin:0;max-width:55ch;color:var(--muted);font-size:.9rem}
 
 .hero-hubspot-line{margin:-.85rem 0 1.15rem;color:var(--muted);font-size:.95rem}
-.engine-map-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.engine-map-heading h3{margin-bottom:.85rem}
 .intelligence{margin-top:0}
-.flow-toggle{display:none;margin-bottom:.85rem;border:1px solid #bdc9be;border-radius:5px;background:transparent;color:#385447;padding:.35rem .6rem;font:600 .74rem/1.25 system-ui,sans-serif;white-space:nowrap}
-@media(min-width:1000px) and (prefers-reduced-motion:no-preference){.flow-toggle:not([hidden]){display:inline-block}}
 .intelligence-map .intelligence-revenue p{margin:.2rem auto 0;max-width:12ch}
-.engine-insight{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.25fr);align-items:center;gap:.35rem 1.25rem;margin:0;padding:1rem clamp(1rem,3vw,1.6rem);border:1px solid #ccd3c9;border-top:0;border-radius:0 0 9px 9px;background:#eef2eb}
-.engine-insight h4,.engine-insight p{margin:0}
-.engine-insight h4{font-size:.78rem;color:#385447}
-.engine-insight p{font-size:.85rem;line-height:1.45}
 .engine-walkthrough{margin-top:clamp(1.5rem,3vw,2.35rem)}
 .engine-walkthrough h3{margin-bottom:.7rem;font-size:clamp(1.15rem,2vw,1.4rem)}
 .engine-walkthrough-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.48rem}
@@ -415,16 +400,28 @@ dialog p{color:var(--muted)}
 .engine-walkthrough summary{padding:.65rem;font-size:.84rem;font-weight:650;cursor:pointer}
 .engine-walkthrough details[open]{border-color:#93aa98;background:#edf3eb}
 .engine-walkthrough details p{margin:0;padding:0 .65rem .7rem;color:var(--muted);font-size:.8rem;line-height:1.45}
-.intelligence:has([data-step="capture"][open]) :is(.intelligence-demand,.intelligence-website),
+.intelligence:has([data-step="capture"][open]) :is(.intelligence-demand h4,.intelligence-website h4),
 .intelligence:has([data-step="track"][open]) .intelligence-crm,
 .intelligence:has([data-step="spot"][open]) .intelligence-stages li,
-.intelligence:has([data-step="fix"][open]) .intelligence-data,
-.intelligence:has([data-step="scale"][open]) .intelligence-revenue{filter:drop-shadow(0 0 .45rem #79958388);color:#224e38}
+.intelligence:has([data-step="fix"][open]) .intelligence-crm,
+.intelligence:has([data-step="scale"][open]) .intelligence-revenue h4{color:#173c28;text-shadow:0 0 .55rem #94b59d;outline:2px solid #70947b;outline-offset:4px;border-radius:4px}
 @media(max-width:790px){
 .engine-walkthrough-steps{grid-template-columns:1fr}
-.engine-insight{grid-template-columns:1fr}
 }
 @media(max-width:999px){.intelligence-map .intelligence-revenue p{margin-inline:0;max-width:none}}
+
+.intelligence-coin,.intelligence-coin-stack{display:grid;place-items:center;width:3.05rem;aspect-ratio:1;margin:0 0 .45rem}
+.intelligence-coin{position:relative;border:1px solid #a58349;border-radius:50%;box-shadow:inset 0 0 0 3px #f7e6bd;background:linear-gradient(145deg,#f9edce,#d8b371);color:#413018;font-weight:750;font-size:1.12rem}
+.intelligence-coin-stack{position:relative;width:3.6rem}
+.intelligence-coin-stack::before,.intelligence-coin-stack::after{content:"";position:absolute;width:2.65rem;aspect-ratio:1;left:.8rem;bottom:-.08rem;border:1px solid #a58349;border-radius:50%;background:#d8b371}
+.intelligence-coin-stack::after{left:.62rem;bottom:.09rem}
+.intelligence-coin-stack .intelligence-coin{z-index:1;margin:0}
+@media(min-width:1000px){
+.intelligence-map{border:0;background:none}
+.intelligence-map::before{content:"";position:absolute;z-index:-2;inset:0 13.5%;border:1px solid #ccd3c9;border-radius:8px;background:radial-gradient(ellipse at 50% 45%,#e5ebe2,transparent 72%),radial-gradient(circle,#cdd5cb 1px,transparent 1px) 0 0 / 17px 17px,#f4f6f2}
+.intelligence-spend,.intelligence-revenue{top:98px}
+.intelligence-spend .intelligence-coin,.intelligence-revenue .intelligence-coin-stack{margin-inline:auto}
+}
 </style>
 </head>
 <body id="top">
@@ -590,8 +587,7 @@ dialog p{color:var(--muted)}
     </div>
     <div class="wrap">
       <section class="intelligence" id="engine-intelligence" aria-labelledby="intelligence-title">
-        <p class="eyebrow">Illustrative flow</p>
-        <div class="engine-map-heading"><h3 id="intelligence-title">From marketing spend to revenue</h3><button type="button" class="flow-toggle" hidden>Pause flow</button></div>
+        <h3 id="intelligence-title">From marketing spend to revenue</h3>
         <!-- Channel icons from Bootstrap Icons (MIT).
 The MIT License (MIT)
 
@@ -615,31 +611,23 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
         -->
-        <figure class="intelligence-map" aria-label="Customer journey and reporting data flow">
-          <svg class="intelligence-routes" viewBox="0 0 1200 306" preserveAspectRatio="none" aria-hidden="true">
+        <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
+          <svg class="intelligence-routes" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M145 134H181 M171 128l10 6-10 6 M289 90C332 90 335 134 377 134 M289 116C328 116 344 134 377 134 M289 142C328 142 344 134 377 134 M289 168C332 168 335 134 377 134 M289 194C332 194 335 134 377 134 H1082 M1072 128l10 6-10 6"/>
-            <path class="data-route" d="M396 187 C396 220 477 228 588 228 M588 186V228 M1030 134V185C1030 211 1005 228 975 228H588"/>
             <g class="intelligence-flow-dots">
+              <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
-                <animateMotion begin="0.15s" dur="3.7s" repeatCount="indefinite" path="M289 90C332 90 335 134 377 134H1082"/>
-                <animate attributeName="opacity" begin="0.15s" dur="3.7s" repeatCount="indefinite" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M289 90C332 90 335 134 377 134H1082"/>
+                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
               </circle>
               <circle class="intelligence-journey-dot" r="2.6" opacity="0">
-                <animateMotion begin="0.85s" dur="3.7s" repeatCount="indefinite" path="M289 168C332 168 335 134 377 134H1082"/>
-                <animate attributeName="opacity" begin="0.85s" dur="3.7s" repeatCount="indefinite" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
-              </circle>
-              <circle class="intelligence-data-dot" r="3" opacity="0">
-                <animateMotion begin="1.55s" dur="6.6s" repeatCount="indefinite" path="M588 186V228" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.36;1"/>
-                <animate attributeName="opacity" begin="1.55s" dur="6.6s" repeatCount="indefinite" values="0;.9;.9;0;0" keyTimes="0;.14;.27;.36;1"/>
-              </circle>
-              <circle class="intelligence-data-dot" r="2.7" opacity="0">
-                <animateMotion begin="1.8s" dur="8s" repeatCount="indefinite" path="M1030 134V185C1030 211 1005 228 975 228H588" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.54;1"/>
-                <animate attributeName="opacity" begin="1.8s" dur="8s" repeatCount="indefinite" values="0;.85;.85;0;0" keyTimes="0;.08;.47;.54;1"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M289 168C332 168 335 134 377 134H1082"/>
+                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
               </circle>
             </g>
           </svg>
           <div class="intelligence-spend">
-            <h4><span class="intelligence-amount">€1</span> Marketing spend</h4>
+            <h4><span class="intelligence-coin">€1</span> Marketing spend</h4>
           </div>
           <div class="intelligence-demand">
             <h4>Traffic sources</h4>
@@ -648,12 +636,11 @@ THE SOFTWARE.
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"></path></svg>Google</li>
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg>Facebook</li>
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path></svg>Instagram</li>
-              <li>ChatGPT</li>
+              <li><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.5 9.5a6.5 6.5 0 0 1-6.5 6.5H4l1.2-3.1A6.5 6.5 0 1 1 16.5 9.5Z"/><path d="M7 9.5h6"/></svg>ChatGPT</li>
             </ul>
           </div>
           <div class="intelligence-website">
             <h4>Website</h4>
-            <p>Capture leads with forms</p>
           </div>
           <div class="intelligence-crm">
             <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot</h4>
@@ -661,21 +648,13 @@ THE SOFTWARE.
           <ol class="intelligence-stages" role="list" aria-label="Illustrative sales journey">
             <li>Lead</li>
             <li>Opportunity</li>
-            <li>Closed won</li>
+            <li>Won</li>
           </ol>
           <div class="intelligence-revenue">
-            <h4><span class="intelligence-amount">€4</span> Revenue</h4>
+            <h4><span class="intelligence-coin-stack"><span class="intelligence-coin">€4</span></span> Revenue</h4>
             <p>New &amp; repeat sales</p>
           </div>
-          <div class="intelligence-data">
-            <h4>Silent Engine</h4>
-            <p>Dashboards, tracking &amp; recommendations</p>
-          </div>
         </figure>
-        <aside class="engine-insight" aria-label="Example recommendation">
-          <h4>Example insight from Silent Engine</h4>
-          <p><strong>Qualified leads are waiting for follow-up.</strong> Try assigning each new lead to a sales rep automatically, then measure how many move to an opportunity.</p>
-        </aside>
         <section class="engine-walkthrough" aria-labelledby="walkthrough-title">
           <h3 id="walkthrough-title">How we improve the engine</h3>
           <div class="engine-walkthrough-steps">
@@ -1152,16 +1131,15 @@ THE SOFTWARE.
   updateAuditAction();
 
 
-  const intelligenceRoutes = document.querySelector('.intelligence-routes');
-  const flowToggle = document.querySelector('.flow-toggle');
-  if (typeof intelligenceRoutes.pauseAnimations === 'function') {
-    flowToggle.hidden = false;
-    flowToggle.addEventListener('click', () => {
-      const paused = intelligenceRoutes.animationsPaused();
-      if (paused) intelligenceRoutes.unpauseAnimations();
-      else intelligenceRoutes.pauseAnimations();
-      flowToggle.textContent = paused ? 'Pause flow' : 'Play flow';
-    });
+  const engineMap = document.querySelector('.intelligence-map');
+  const flowStart = document.querySelector('#intelligence-flow-start');
+  if (flowStart && 'IntersectionObserver' in window && matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      flowStart.beginElement?.();
+      observer.disconnect();
+    }, {threshold: 0.35});
+    observer.observe(engineMap);
   }
 
   const bookingDialog = document.querySelector('dialog');
