@@ -157,13 +157,13 @@ h3{font-size:1.5rem;margin-bottom:.65rem}
 .audit-next-step{display:flex;align-items:center;justify-content:space-between;gap:.4rem .75rem}
 .audit-next-step .audit-package{color:#ede5d7}
 @container(max-width:335px){.audit-next-step{align-items:flex-start;flex-direction:column}}
-.audit-call{--audit-call-highlight:#8dd7a7;display:inline-block;flex:none;min-height:1.75rem;padding:.25rem .6rem;border:1px solid #eae7de;border-radius:5px;background:#eae7de;color:#000;font-size:.77rem;font-weight:800;text-align:left}
-.audit-call:hover{--audit-call-highlight:#a3e4b9;background:#fff;border-color:#fff}
+.audit-call{--audit-call-highlight:#bbc7b6;display:inline-block;flex:none;min-height:1.75rem;padding:.25rem .6rem;border:1px solid #eae7de;border-radius:5px;background:#eae7de;color:#000;font-size:.77rem;font-weight:800;text-align:left}
+.audit-call:hover{--audit-call-highlight:#cbd5c7;background:#fff;border-color:#fff}
 .audit-call:focus-visible{outline:1px solid #bbc7b6;outline-offset:2px}
 .engine[data-results] .audit-call{animation:audit-call-highlight .9s ease-out 10s forwards}
 @keyframes audit-call-highlight{
-  45%,100%{background:var(--audit-call-highlight);border-color:#8dd7a7}
-  45%{box-shadow:0 0 0 4px rgb(141 215 167 / .6),0 0 14px rgb(47 160 92 / .75)}
+  45%,100%{background:var(--audit-call-highlight);border-color:var(--audit-call-highlight)}
+  45%{box-shadow:0 0 0 4px rgb(187 199 182 / .45),0 0 10px rgb(187 199 182 / .35)}
   100%{box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -510,9 +510,9 @@ dialog p{color:var(--muted)}
           <section class="audit-result" id="audit-result" tabindex="-1" aria-live="polite" aria-label="Estimated gains">
             <p title="Extra lifetime revenue from customers acquired with one month of marketing spend."><strong class="audit-total"><span id="audit-monthly-gain"></span> <span class="audit-total-unit">monthly revenue potential</span></strong></p>
             <ul class="audit-takeaways">
-              <li>That’s extra revenue at the same monthly marketing spend.</li>
+              <li>Illustrative extra revenue at the same monthly marketing spend.</li>
               <li id="audit-uplift">That’s <strong id="audit-lift"></strong> more revenue per €1 spent on marketing.</li>
-              <li title="Uses a 10% assumed uplift plus any gap to illustrative sector targets."><strong>Planned methodology.</strong> Based on sector benchmarks and our customers’ results. The current estimate uses assumptions.</li>
+              <li title="Uses a 10% assumed uplift plus any gap to illustrative sector targets.">Based on sector benchmarks and our customers’ results.</li>
             </ul>
           </section>
           <table class="engine-comparison" aria-label="Revenue engine before and after">
