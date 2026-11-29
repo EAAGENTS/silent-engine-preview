@@ -67,7 +67,7 @@ h3{font-size:1.5rem;margin-bottom:.65rem}
 .engine figcaption h2{font-size:1.16rem;font-weight:750;letter-spacing:-.025em;line-height:1.25;margin:0}
 .audit-time{color:#c5c5c5;font-size:.8em;font-weight:500;letter-spacing:normal;white-space:nowrap}
 .engine-machine{position:relative;overflow:hidden;margin-inline:calc(0px - var(--engine-inset));border-radius:0 0 11px 11px;background:#202020}
-.engine-results{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto auto;overflow:auto}
+.engine-results{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;overflow:auto}
 .engine[data-results] .engine-scene{visibility:hidden}
 .engine-comparison{width:100%;table-layout:fixed;border-collapse:collapse;border-top:1px solid #393939;font-variant-numeric:tabular-nums}
 .engine-comparison :is(th,td){padding:.33rem .56rem;text-align:center;border-bottom:1px solid #393939;line-height:1.26}
@@ -160,15 +160,8 @@ h3{font-size:1.5rem;margin-bottom:.65rem}
 .audit-takeaways li + li{margin-top:.15rem}
 .audit-takeaways li::marker{color:#d7bd8c;font-size:.72em}
 .audit-result #audit-lift{color:#e8bf7d;font-weight:750}
-.audit-next-step{display:grid;justify-items:start;gap:.35rem}
+.audit-next-step{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .65rem}
 .audit-next-step .audit-package{color:#ede5d7}
-.audit-scenario{padding:.43rem .68rem;border-top:1px solid #524835;background:#23211d;color:#ede5d7;font-size:.76rem}
-.audit-scenario summary{cursor:pointer;font-weight:700}
-.audit-scenario-controls{display:grid;gap:.35rem;margin-top:.4rem}
-.audit-scenario-controls label{display:grid;grid-template-columns:1fr auto;gap:.12rem .45rem}
-.audit-scenario-controls input{grid-column:1/-1;width:100%;min-height:24px;margin:0;accent-color:#e8bf7d}
-.audit-scenario-controls output{color:#f1cc91;font-variant-numeric:tabular-nums}
-.audit-scenario-controls p{margin:0}
 .audit-call{--audit-call-highlight:#bbc7b6;display:inline-block;flex:none;min-height:1.75rem;padding:.25rem .6rem;border:1px solid #eae7de;border-radius:5px;background:#eae7de;color:#000;font-size:.77rem;font-weight:800;text-align:left}
 .audit-call:hover{--audit-call-highlight:#cbd5c7;background:#fff;border-color:#fff}
 .audit-call:focus-visible{outline:1px solid #bbc7b6;outline-offset:2px}
@@ -634,24 +627,12 @@ dialog p{color:var(--muted)}
                 <td data-engine-value="spend"><span class="engine-stat">—</span></td>
               </tr>
               <tr><th scope="row">Revenue Multiplier</th>
-                <td class="engine-current"><span class="engine-direction" aria-hidden="true">→</span><span class="engine-multiplier engine-multiplier-today" role="img" aria-label="Current revenue per euro"><span class="engine-multiplier-value">—</span><span aria-hidden="true">×</span></span></td>
-                <td><span class="engine-multiplier" id="engine-multiplier" role="img" aria-label="Projected revenue per euro"><span class="engine-multiplier-value">—</span><span aria-hidden="true">×</span></span></td>
+                <td class="engine-current"><span class="engine-direction" aria-hidden="true">→</span><span class="engine-multiplier engine-multiplier-today" role="img" aria-label="Current revenue per euro"><span aria-hidden="true">×</span><span class="engine-multiplier-value">—</span></span></td>
+                <td><span class="engine-multiplier" id="engine-multiplier" role="img" aria-label="Projected revenue per euro"><span aria-hidden="true">×</span><span class="engine-multiplier-value">—</span></span></td>
               </tr>
               <tr><th scope="row">Lifetime revenue</th><td data-engine-value="today-revenue"><span class="engine-stat">—</span></td><td data-engine-value="after-revenue"><span class="engine-stat">—</span></td></tr>
             </tbody>
           </table>
-          <details class="audit-scenario">
-            <summary>Explore a scenario</summary>
-            <div class="audit-scenario-controls">
-              <label>Monthly marketing spend <output id="audit-scenario-budget-value" for="audit-scenario-budget"></output>
-                <input id="audit-scenario-budget" type="range" min="100" max="200" step="5" value="100">
-              </label>
-              <label>Revenue Multiplier <output id="audit-scenario-multiplier-value" for="audit-scenario-multiplier"></output>
-                <input id="audit-scenario-multiplier" type="range" min="0" max="100" step="5" value="100">
-              </label>
-              <p>Lifetime revenue <output id="audit-scenario-revenue"></output></p>
-            </div>
-          </details>
           <div class="audit-next-step">
             <p class="audit-package">Find what to fix first in a two-week Engine Audit.</p>
             <button class="audit-call" type="button" data-book data-book-discovery aria-describedby="expert-cta-person">Free discovery call</button>
@@ -1115,29 +1096,6 @@ THE SOFTWARE.
     }
   }
 
-  const scenario = engineCard.querySelector('.audit-scenario');
-  const scenarioBudget = scenario.querySelector('#audit-scenario-budget');
-  const scenarioMultiplier = scenario.querySelector('#audit-scenario-multiplier');
-  const scenarioBudgetValue = scenario.querySelector('#audit-scenario-budget-value');
-  const scenarioMultiplierValue = scenario.querySelector('#audit-scenario-multiplier-value');
-  const scenarioRevenue = scenario.querySelector('#audit-scenario-revenue');
-  let scenarioBaseline;
-
-  function updateAuditScenario() {
-    const {spend, currentRevenue, projectedRevenue} = scenarioBaseline;
-    const budget = spend * scenarioBudget.valueAsNumber / 100;
-    const progress = scenarioMultiplier.valueAsNumber / 100;
-    const multiplier = (currentRevenue + (projectedRevenue - currentRevenue) * progress) / spend;
-
-    scenarioBudgetValue.value = auditMoney(budget);
-    scenarioMultiplierValue.value = `${formatMultiplier(multiplier)}×`;
-    scenarioRevenue.value = auditMoney(budget * multiplier);
-    scenarioBudget.setAttribute('aria-valuetext', scenarioBudgetValue.value);
-    scenarioMultiplier.setAttribute('aria-valuetext', scenarioMultiplierValue.value);
-  }
-
-  scenario.addEventListener('input', updateAuditScenario);
-
   function showAuditResult() {
     const spend = readAuditNumber(auditSpend);
     const customers = readAuditNumber(auditCustomers);
@@ -1162,12 +1120,6 @@ THE SOFTWARE.
       ? `+ ${headlineAmount}`
       : headlineAmount;
     updateEngineAmounts(spend, lifetimeRevenue, projectedRevenue);
-    scenarioBaseline = {spend, currentRevenue: lifetimeRevenue, projectedRevenue};
-    scenario.open = false;
-    scenarioBudget.value = '100';
-    scenarioMultiplier.value = '100';
-    scenarioMultiplier.disabled = lifetimeRevenue === projectedRevenue;
-    updateAuditScenario();
 
     resetEngineMotion();
     auditResults.hidden = true;
