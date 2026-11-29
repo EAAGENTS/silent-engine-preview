@@ -347,22 +347,24 @@ dialog p{color:var(--muted)}
 .intelligence-routes .journey-route{stroke:#5d7968;stroke-width:2}
 .intelligence-spend,.intelligence-demand,.intelligence-website,.intelligence-crm,.intelligence-revenue,.intelligence-stages li{position:absolute}
 .intelligence-spend{left:2.5%;top:105px;width:11%;text-align:center}
-.intelligence-demand{left:16.4%;top:49px}
+.intelligence-demand{left:16.4%;top:52px}
+.intelligence-crm-channels{position:absolute;left:31%;top:52px}
+.intelligence-crm-channels .intelligence-channels{margin-top:4px}
 .intelligence-channels{margin-top:10px;gap:0}
 .intelligence-channels li{height:26px}
-.intelligence-website{left:33%;top:129px;transform:translateX(-50%);width:12%;text-align:center}
+.intelligence-website{left:43%;top:129px;transform:translateX(-50%);width:12%;text-align:center}
 .intelligence-website h4,.intelligence-stages li{padding-top:19px}
 .intelligence-website::before,.intelligence-stages li::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translateX(-50%)}
 .intelligence-crm{left:49%;top:82px;transform:translateX(-50%);display:grid;align-content:center;width:104px;height:104px;text-align:center;border:1px solid #a3b5a5;border-radius:50%;background:#f9fbf8;box-shadow:0 0 0 7px #dce6dcaa}
 .intelligence-stages li{top:129px;transform:translateX(-50%);width:9%;text-align:center}
-.intelligence-stages li:nth-child(1){left:61%}
-.intelligence-stages li:nth-child(2){left:70.5%}
-.intelligence-stages li:nth-child(3){left:80%}
+.intelligence-stages li:nth-child(1){left:52%}
+.intelligence-stages li:nth-child(2){left:64%}
+.intelligence-stages li:nth-child(3){left:76%}
 .intelligence-revenue{right:1.75%;top:105px;width:10.5%;text-align:center}
 }
 @media(max-width:999px){
 .intelligence-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.7rem;padding:1rem}
-.intelligence-spend,.intelligence-demand,.intelligence-website,.intelligence-crm,.intelligence-stages,.intelligence-revenue{grid-column:1/-1;padding:0 0 .75rem 1rem;border-left:2px solid #779282}
+.intelligence-spend,.intelligence-demand,.intelligence-crm-channels,.intelligence-website,.intelligence-crm,.intelligence-stages,.intelligence-revenue{grid-column:1/-1;padding:0 0 .75rem 1rem;border-left:2px solid #779282}
 .intelligence-spend,.intelligence-website,.intelligence-crm,.intelligence-revenue{position:relative}
 .intelligence-spend::before,.intelligence-website::before,.intelligence-crm::before,.intelligence-revenue::before{content:"";position:absolute;left:-5px;top:.35rem;width:8px;height:8px;border:1px solid #5d7968;border-radius:50%;background:#f2f5ef}
 .intelligence-revenue{padding-bottom:0}
@@ -425,12 +427,9 @@ dialog p{color:var(--muted)}
 .engine-economics dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1rem;margin:0;padding-top:.65rem;border-top:1px solid var(--rule)}
 .engine-economics dd{margin:.15rem 0 0;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .engine-economics dd small{display:block;font-weight:500;color:var(--muted)}
-.intelligence-map .intelligence-lifecycle-label{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
-.intelligence-lifecycle-label b{display:inline-flex;align-items:center;gap:.24rem;font-weight:inherit}
-.intelligence-lifecycle-label svg{width:14px;height:14px;flex:none}
 .intelligence-crm small{display:block;color:#52675c;font-weight:550;font-size:.67rem;margin-top:.22rem}
 @media(min-width:1000px){
-.intelligence-map .intelligence-crm{left:70.5%;top:46px;width:31%;height:130px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
+.intelligence-map .intelligence-crm{left:64%;top:46px;width:34%;height:130px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
 .intelligence-map .intelligence-crm h4{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.83rem}
 .intelligence-map .intelligence-crm img{width:21px;height:21px;margin:0}
 }
@@ -451,14 +450,6 @@ dialog p{color:var(--muted)}
 }
 .packages .card .partner-cost-note{margin:0 0 .9rem}
 
-.intelligence-map .intelligence-return-label{grid-column:1/-1;padding:0 0 .65rem 1rem;border-left:2px solid #779282;color:#52675c;font-size:.72rem;font-weight:600}
-.intelligence-return-label span{margin-right:.35rem}
-.intelligence-routes .retention-route{stroke:#779282;stroke-width:1.4;stroke-dasharray:3 4}
-.intelligence-routes .retention-arrowhead{stroke:#779282;stroke-width:1.4}
-@media(min-width:1000px){
-.intelligence-map .intelligence-return-label{position:absolute;top:201px;left:75.25%;transform:translateX(-50%);padding:0;border:0;text-align:center;white-space:nowrap}
-.intelligence-return-label span{display:none}
-}
 
 .intelligence-chatgpt{mix-blend-mode:multiply}
 .engine-walkthrough summary:focus-visible{outline:0;box-shadow:inset 0 0 0 2px #547462;border-radius:5px}
@@ -468,16 +459,14 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map::before{z-index:-3}
 .intelligence-map::after{content:"";position:absolute;z-index:-2;inset:1px var(--phase-end,86.5%) 1px var(--phase-start,13.5%);border-radius:5px;background:#83a68b40;pointer-events:none}
-.intelligence:has([data-step="capture"][open]) .intelligence-map{--phase-start:13.6%;--phase-end:62%}
-.intelligence:has([data-step="track"][open]) .intelligence-map{--phase-start:38%;--phase-end:44%}
+.intelligence:has([data-step="capture"][open]) .intelligence-map{--phase-start:13.6%;--phase-end:54%}
+.intelligence:has([data-step="track"][open]) .intelligence-map{--phase-start:46%;--phase-end:42%}
 .intelligence:has([data-step="spot"][open]) .intelligence-map{--phase-start:56%;--phase-end:32%}
-.intelligence:has([data-step="fix"][open]) .intelligence-map{--phase-start:68%;--phase-end:22%}
-.intelligence:has([data-step="scale"][open]) .intelligence-map{--phase-start:78%;--phase-end:13.6%}
-.intelligence-map .intelligence-lifecycle-label{left:45%;top:20px;display:grid;gap:11px;justify-items:start}
-.intelligence-lifecycle-label b{padding-inline:.15rem}
+.intelligence:has([data-step="fix"][open]) .intelligence-map{--phase-start:62%;--phase-end:29%}
+.intelligence:has([data-step="scale"][open]) .intelligence-map{--phase-start:71%;--phase-end:13.6%}
 }
 @media(max-width:999px){
-.intelligence:has([data-step="capture"][open]) :is(.intelligence-demand,.intelligence-website),
+.intelligence:has([data-step="capture"][open]) :is(.intelligence-demand,.intelligence-crm-channels,.intelligence-website),
 .intelligence:has([data-step="track"][open]) .intelligence-crm,
 .intelligence:has([data-step="spot"][open]) .intelligence-stages,
 .intelligence:has([data-step="fix"][open]) .intelligence-stages,
@@ -674,20 +663,17 @@ THE SOFTWARE.
         -->
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H155 M155 134C170 134 170 90 189 90 M155 134C168 134 174 116 189 116 M155 134C168 134 174 142 189 142 M155 134C170 134 170 168 189 168 M155 134C170 134 170 194 189 194 M289 90C332 90 335 134 377 134 M289 116C328 116 344 134 377 134 M289 142C328 142 344 134 377 134 M289 168C332 168 335 134 377 134 M289 194C332 194 335 134 377 134 H1082 M1072 128l10 6-10 6"/>
-            <path class="lifecycle-route" d="M660 60h-16q-12 0-20-12t-20-12H411q-15 0-15 15v69"/>
-            <path class="lifecycle-route" d="M660 83h-16q-12 0-20-12t-20-12H429q-15 0-15 15v24q0 10-6 16l-6 6"/>
-            <path class="lifecycle-arrowhead" d="m392 116 4 4 4-4m2-2v6h6"/>
-            <path class="retention-route" d="M960 167v11q0 13-13 13h-88q-13 0-13-13v-11"/>
-            <path class="retention-arrowhead" d="M841 173l5-6 5 6"/>
+            <path class="journey-route" d="M120 134H185 M324 134H1082m-10-6 10 6-10 6 M470 110q14 0 14 12t14 12"/>
+            <path class="lifecycle-route" d="M564 68h-16q-14 0-14-14V36q0-12-12-12H430q-12 0-12 12v9"/>
+            <path class="lifecycle-arrowhead" d="m414 41 4 4 4-4"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M289 90C332 90 335 134 377 134H1082"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M324 134H1082"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
               </circle>
               <circle class="intelligence-journey-dot" r="2.6" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M289 168C332 168 335 134 377 134H1082"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M324 134H1082"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
               </circle>
             </g>
@@ -696,13 +682,20 @@ THE SOFTWARE.
             <h4><span class="intelligence-coin">€1</span> Marketing<br>spend</h4>
           </div>
           <div class="intelligence-demand">
-            <h4>Traffic sources</h4>
-            <ul class="intelligence-channels" aria-label="Example traffic channels">
+            <h4>Acquisition channels</h4>
+            <ul class="intelligence-channels" aria-label="Acquisition channels">
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path></svg>LinkedIn</li>
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M15.545 6.558a9.4 9.4 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.7 7.7 0 0 1 5.352 2.082l-2.284 2.284A4.35 4.35 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.8 4.8 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.7 3.7 0 0 0 1.599-2.431H8v-3.08z"></path></svg>Google</li>
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg>Facebook</li>
               <li><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path></svg>Instagram</li>
               <li><img class="intelligence-chatgpt" width="15" height="15" alt="" src="data:image/png;base64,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">ChatGPT</li>
+            </ul>
+          </div>
+          <div class="intelligence-crm-channels">
+            <h4>From your CRM</h4>
+            <ul class="intelligence-channels">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg>WhatsApp</li>
             </ul>
           </div>
           <div class="intelligence-website">
@@ -712,13 +705,11 @@ THE SOFTWARE.
             <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot CRM</h4>
             <small>Tracks website and sales conversions</small>
           </div>
-          <p class="intelligence-return-label intelligence-lifecycle-label" aria-label="HubSpot return channels to the website"><span>Back to the website via</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</b><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg>WhatsApp</b></p>
           <ol class="intelligence-stages" role="list" aria-label="Illustrative sales journey">
             <li>Lead</li>
             <li>Opportunity</li>
             <li>Won</li>
           </ol>
-          <p class="intelligence-return-label"><span aria-hidden="true">↶</span>Repeat sales</p>
           <div class="intelligence-revenue">
             <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Revenue</h4>
           </div>
