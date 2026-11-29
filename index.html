@@ -427,7 +427,8 @@ dialog p{color:var(--muted)}
 .engine-economics label,.engine-economics dt{display:block;font-size:.8rem;font-weight:700}
 .engine-economics input{width:100%;min-width:0;min-height:36px;margin:.25rem 0 0;accent-color:#615039}
 .engine-economics input[type=number]{padding:.25rem .45rem;border:1px solid #a3a9a1;border-radius:5px;background:#fff;color:inherit;font:inherit}
-.engine-economics label output{float:right}
+.engine-economics label{min-height:2.5em}
+.engine-economics input[type=range]{display:block;cursor:pointer}
 .engine-economics dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1rem;margin:0;padding-top:.65rem;border-top:1px solid var(--rule)}
 .engine-economics dd{margin:.15rem 0 0;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .engine-economics dd small{display:block;font-weight:500;color:var(--muted)}
@@ -735,13 +736,25 @@ THE SOFTWARE.
           </div>
         </figure>
         <div class="engine-economics" hidden>
-          <div><label for="engine-spend">Monthly marketing spend (€)</label><input id="engine-spend" type="number" min="1" step="any" value="10000"></div>
-          <div><label for="engine-ltv">Lifetime revenue per customer (€)</label><input id="engine-ltv" type="number" min="0" step="any" value="2000"></div>
-          <div><label for="engine-customers">New customers per month <output id="engine-customer-count" for="engine-customers">20</output></label><input id="engine-customers" type="range" min="1" max="100" value="20"></div>
+          <div>
+            <label id="engine-spend-label" for="engine-spend">Monthly marketing spend (€)</label>
+            <input id="engine-spend" type="number" min="1" max="250000" step="any" value="50000" required>
+            <input id="engine-spend-slider" type="range" min="1" max="250000" step="500" value="50000" aria-labelledby="engine-spend-label">
+          </div>
+          <div>
+            <label id="engine-customers-label" for="engine-customers">New customers per month</label>
+            <input id="engine-customers" type="number" min="0" max="100" step="1" value="10" required>
+            <input id="engine-customers-slider" type="range" min="0" max="100" step="1" value="10" aria-labelledby="engine-customers-label">
+          </div>
+          <div>
+            <label id="engine-ltv-label" for="engine-ltv">Lifetime revenue per customer (€)</label>
+            <input id="engine-ltv" type="number" min="0" max="100000" step="any" value="20000" required>
+            <input id="engine-ltv-slider" type="range" min="0" max="100000" step="500" value="20000" aria-labelledby="engine-ltv-label">
+          </div>
           <dl>
-            <div><dt>Marketing spend per new customer</dt><dd><output id="engine-cost">€500</output></dd></div>
-            <div><dt>Lifetime revenue from these customers</dt><dd><output id="engine-cohort-revenue">€40,000</output></dd></div>
-            <div><dt>Revenue per €1 spent</dt><dd><output id="engine-return">4×</output><small>Based on lifetime revenue</small></dd></div>
+            <div><dt>Marketing spend per new customer</dt><dd><output id="engine-cost">€5,000</output></dd></div>
+            <div><dt>Lifetime revenue from these customers</dt><dd><output id="engine-cohort-revenue">€200,000</output></dd></div>
+            <div><dt>Revenue multiplier</dt><dd><output id="engine-return">4×</output><small>Lifetime revenue per €1 spent</small></dd></div>
           </dl>
         </div>
         <section class="engine-walkthrough" aria-labelledby="walkthrough-title">
@@ -1224,7 +1237,6 @@ THE SOFTWARE.
   const engineSpend = document.querySelector('#engine-spend');
   const engineLtv = document.querySelector('#engine-ltv');
   const engineCustomers = document.querySelector('#engine-customers');
-  const engineCustomerCount = document.querySelector('#engine-customer-count');
   const engineCost = document.querySelector('#engine-cost');
   const engineCohortRevenue = document.querySelector('#engine-cohort-revenue');
   const engineReturn = document.querySelector('#engine-return');
@@ -1240,18 +1252,28 @@ THE SOFTWARE.
     const customers = engineCustomers.valueAsNumber;
     const cohortRevenue = lifetimeRevenue * customers;
     const hasSpend = engineSpend.validity.valid && spend > 0;
-    const hasRevenue = engineLtv.validity.valid && Number.isFinite(cohortRevenue);
+    const hasCustomers = engineCustomers.validity.valid;
+    const hasRevenue = hasCustomers && engineLtv.validity.valid && Number.isFinite(cohortRevenue);
     const ratio = cohortRevenue / spend;
     const hasRatio = hasSpend && hasRevenue && Number.isFinite(ratio);
 
-    engineCustomerCount.value = customers;
-    engineCost.value = hasSpend ? engineCurrency.format(spend / customers) : '—';
+    engineCost.value = hasSpend && hasCustomers && customers > 0 ? engineCurrency.format(spend / customers) : '—';
     engineCohortRevenue.value = hasRevenue ? engineCurrency.format(cohortRevenue) : '—';
     engineReturn.value = hasRatio ? `${engineNumber.format(ratio)}×` : '—';
     mapRevenue.textContent = hasRatio ? engineCurrency.format(ratio) : '—';
   }
 
-  engineEconomics.addEventListener('input', updateEngineEconomics);
+  for (const field of [engineSpend, engineCustomers, engineLtv]) {
+    const slider = document.querySelector(`#${field.id}-slider`);
+    field.addEventListener('input', () => {
+      if (field.validity.valid) slider.value = field.value;
+      updateEngineEconomics();
+    });
+    slider.addEventListener('input', () => {
+      field.value = slider.value;
+      updateEngineEconomics();
+    });
+  }
   updateEngineEconomics();
   engineEconomics.hidden = false;
 
