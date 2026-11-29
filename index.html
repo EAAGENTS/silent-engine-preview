@@ -284,10 +284,10 @@ h3{font-size:1.5rem;margin-bottom:.65rem}
 .founder .founder-bio{grid-column:1/-1;line-height:1.55}
 .founder-experience{grid-column:1/-1;padding-top:.75rem;border-top:1px solid var(--rule)}
 .founder-experience h4{margin:0 0 .6rem;font-size:.74rem;color:var(--muted);font-weight:650}
-.founder-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:.45rem clamp(.65rem,2vw,1.45rem);margin:0;padding:0;list-style:none}
-.founder-logos li{display:grid;place-items:center;min-width:0;height:30px}
-.founder-logos img{display:block;width:100%;height:24px;object-fit:contain}
-.founder-logos img[alt="Ecommerce Accelerator"]{height:30px}
+.founder-logos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:clamp(.3rem,1vw,.65rem);margin:0;padding:0;list-style:none}
+.founder-logos li{display:grid;place-items:center;min-width:0;height:24px}
+.founder-logos img{display:block;width:100%;height:20px;object-fit:contain;filter:grayscale(1)}
+.founder-logos img[alt="Ecommerce Accelerator"],.founder-logos img[alt="Philips"]{height:24px}
 .founder-links{display:flex;flex-wrap:wrap;column-gap:1rem}
 .team .text-link{display:inline-flex;align-items:center;gap:.42rem;padding:.6rem 0 0}
 .linkedin-mark{display:grid;place-items:center;width:1.03rem;aspect-ratio:1;border-radius:2px;background:var(--ink);color:#fff;font:700 .74rem/1 Arial,sans-serif;letter-spacing:-.055em}
