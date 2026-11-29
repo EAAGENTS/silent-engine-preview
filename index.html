@@ -325,6 +325,9 @@ dialog p{color:var(--muted)}
 .intelligence-revenue .intelligence-amount{color:#335944}
 .intelligence-data h4{color:#335944}
 .intelligence-routes{display:none}
+.intelligence-journey-dot{fill:#315c46}
+.intelligence-data-dot{fill:#a58349}
+@media(prefers-reduced-motion:reduce){.intelligence-flow-dots{display:none}}
 .intelligence-dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr);gap:.65rem 1.2rem;padding:.85rem .25rem;border-bottom:1px solid var(--rule);font-size:.83rem}
 .intelligence-dashboard h4,.intelligence-dashboard p{margin:0}
 .intelligence-dashboard p{color:var(--muted);line-height:1.4}
@@ -572,6 +575,25 @@ THE SOFTWARE.
           <svg class="intelligence-routes" viewBox="0 0 1200 306" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M145 134H181 M171 128l10 6-10 6 M289 90C332 90 335 134 377 134 M289 116C328 116 344 134 377 134 M289 142C328 142 344 134 377 134 M289 168C332 168 335 134 377 134 H1082 M1072 128l10 6-10 6"/>
             <path class="data-route" d="M396 187 C396 220 477 228 588 228 M588 186V228 M1092 179V228 H588"/>
+            <g class="intelligence-flow-dots">
+              <circle class="intelligence-journey-dot" r="3.2" opacity="0">
+                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M289 90C332 90 335 134 377 134H1082"/>
+                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
+              </circle>
+              <circle class="intelligence-journey-dot" r="2.6" opacity="0">
+                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M289 168C332 168 335 134 377 134H1082"/>
+                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
+              </circle>
+              <circle class="intelligence-data-dot" r="3" opacity="0">
+                <animateMotion begin="intelligence-flow-start.begin + 1.55s" dur="1s" path="M588 186V228"/>
+                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 1.55s" dur="1s" values="0;.9;.9;0" keyTimes="0;.18;.8;1"/>
+              </circle>
+              <circle class="intelligence-data-dot" r="2.7" opacity="0">
+                <animateMotion begin="intelligence-flow-start.begin + 1.8s" dur="2.9s" path="M1092 179V228H588"/>
+                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 1.8s" dur="2.9s" values="0;.85;.85;0" keyTimes="0;.08;.9;1"/>
+              </circle>
+              <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.7s" from="1" to="1"/>
+            </g>
           </svg>
           <div class="intelligence-spend">
             <h4><span class="intelligence-amount">€1</span> Marketing spend</h4>
@@ -1057,6 +1079,20 @@ THE SOFTWARE.
     showAuditResult();
   });
   updateAuditAction();
+
+
+  const intelligenceMap = document.querySelector('.intelligence-map');
+  const intelligenceFlow = document.querySelector('#intelligence-flow-start');
+  const intelligenceMotion = window.matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)');
+  if (intelligenceFlow && 'IntersectionObserver' in window) {
+    const mapObserver = new IntersectionObserver(([entry], observer) => {
+      if (entry.isIntersecting && intelligenceMotion.matches) {
+        intelligenceFlow.beginElement?.();
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    mapObserver.observe(intelligenceMap);
+  }
 
   const bookingDialog = document.querySelector('dialog');
   const bookingTitle = document.querySelector('#dialog-title');
