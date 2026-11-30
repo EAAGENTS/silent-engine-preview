@@ -502,8 +502,19 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
 .intelligence-map .intelligence-crm-channels li{height:18px}
-.intelligence-map .intelligence-website::before{display:none}
-.intelligence-map .intelligence-website h4{display:inline-block;margin:0;padding:7px 14px;font-size:.85rem;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
+.intelligence-map .intelligence-website{height:85px;border:1px solid #a3b5a5;border-radius:7px;background:linear-gradient(#5d7968,#5d7968) center / 100% 2px no-repeat,#fff}
+.intelligence-map .intelligence-website::before{top:50%;transform:translate(-50%,-50%)}
+.intelligence-map .intelligence-website h4{justify-content:center;padding-top:8px;font-size:.78rem}
+}
+.intelligence-website h4{display:flex;align-items:center;gap:.25rem}
+.intelligence-website-icon{flex:none}
+@media(min-width:1000px) and (prefers-reduced-motion:no-preference){
+.intelligence:has([data-step="capture"][open]) .intelligence-website,
+.intelligence:has([data-step="track"][open]) .intelligence-crm,
+.intelligence:has([data-step="spot"][open]) .intelligence-stages li:nth-child(1),
+.intelligence:has([data-step="fix"][open]) .intelligence-stages li:nth-child(2),
+.intelligence:has([data-step="scale"][open]) .intelligence-coin-stack{animation:engine-tap-feedback .65s ease-out}
+@keyframes engine-tap-feedback{0%{box-shadow:0 0 0 2px #54746290}100%{box-shadow:0 0 0 10px #54746200}}
 }
 </style>
 </head>
@@ -699,7 +710,7 @@ THE SOFTWARE.
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M120 134H185m-8-4 8 4-8 4 M345 134H1072m-8-4 8 4-8 4"/>
-            <path class="lifecycle-route" d="M600 65H398q-26 0-26 24v21q0 24 26 24"/>
+            <path class="lifecycle-route" d="M600 65H495q-15 0-15 15v12"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
@@ -733,7 +744,7 @@ THE SOFTWARE.
             </ul>
           </div>
           <div class="intelligence-website">
-            <h4>Website</h4>
+            <h4><svg class="intelligence-website-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 9h18M6 7h1m2 0h1"/></svg>Website</h4>
           </div>
           <div class="intelligence-crm">
             <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot</h4>
