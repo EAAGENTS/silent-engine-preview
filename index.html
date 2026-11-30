@@ -472,6 +472,14 @@ dialog p{color:var(--muted)}
 .intelligence:has([data-step="fix"][open]) .intelligence-stages,
 .intelligence:has([data-step="scale"][open]) .intelligence-revenue{background:#dceadf}
 }
+.engine-dashboard{overflow:hidden;border:2px solid #343d36;border-radius:13px;background:#fafbf9;box-shadow:0 5px 15px #24332813}
+.engine-dashboard-bar{padding:.55rem .9rem;border-bottom:1px solid #cdd5cc;background:#e7ece6}
+.intelligence .engine-dashboard-bar h3{margin:0;font-size:.86rem;letter-spacing:0}
+.engine-dashboard .intelligence-map::before{inset:0;border:0;border-radius:0;background:#f8faf7}
+@media(min-width:1000px){
+.intelligence-crm-channels{box-sizing:border-box;left:16.25%;top:157px;width:11.25%;height:82px;padding:7px 6px;border:1px solid #9fb6a5;border-radius:7px;background:#ebf1ea}
+.intelligence-crm-channels h4{font-size:.79rem}
+}
 </style>
 </head>
 <body id="top">
@@ -637,7 +645,6 @@ dialog p{color:var(--muted)}
     </div>
     <div class="wrap">
       <section class="intelligence" id="engine-intelligence" aria-labelledby="intelligence-title">
-        <h3 id="intelligence-title">From marketing spend to revenue</h3>
         <!-- Channel icons from Bootstrap Icons (MIT).
 The MIT License (MIT)
 
@@ -661,11 +668,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
         -->
+        <div class="engine-dashboard">
+          <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 270" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M348 134H1082m-10-6 10 6-10 6 M322 200h92q20 0 20-20v-26q0-20 20-20"/>
-            <path class="lifecycle-route" d="M648 176v46q0 14-14 14H322"/>
-            <path class="lifecycle-arrowhead" d="m328 232-6 4 6 4"/>
+            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M348 134H1082m-10-6 10 6-10 6 M330 195h146q20 0 20-20v-21q0-20 20-20"/>
+            <path class="lifecycle-route" d="M648 176v31q0 15-15 15H330"/>
+            <path class="lifecycle-arrowhead" d="m337 218-7 4 7 4"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
@@ -714,6 +723,7 @@ THE SOFTWARE.
             <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Revenue</h4>
           </div>
         </figure>
+        </div>
         <details class="engine-calculator" hidden>
           <summary>Try your numbers</summary>
           <div class="engine-economics">
