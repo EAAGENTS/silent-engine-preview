@@ -485,7 +485,9 @@ dialog p{color:var(--muted)}
 .engine-dashboard-screen{position:absolute;inset:36.55% 17.94% 14.57% 17.8%;display:grid;grid-template-rows:auto minmax(0,1fr);border:0;border-radius:5px}
 .engine-dashboard .intelligence-map{align-self:center;height:240px}
 .engine-dashboard .intelligence-map h4{font-size:.78rem}
-.engine-dashboard .intelligence-channels,.engine-dashboard .intelligence-stages{font-size:.68rem}
+.engine-dashboard .intelligence-channels,.engine-dashboard .intelligence-stages{font-size:.75rem}
+.engine-dashboard .intelligence-channels li{gap:.28rem}
+.engine-dashboard .intelligence-channels :is(svg,img){width:13px;height:13px}
 .engine-dashboard .intelligence-crm-channels{left:30.7%}
 .engine-dashboard .intelligence-crm small{font-size:.58rem}
 .engine-dashboard .intelligence-coin{width:36px;height:36px;font-size:.92rem}
@@ -684,7 +686,7 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M335 103C350 103 345 134 378 134 M335 125C350 125 353 134 378 134 M335 147C350 147 353 134 378 134 M335 169C350 169 345 134 378 134 M335 191C350 191 345 134 378 134 H1082m-10-6 10 6-10 6 M486 116q8 0 11 9t10 9"/>
+            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M345 103C350 103 345 134 378 134 M345 125C350 125 353 134 378 134 M345 147C350 147 353 134 378 134 M345 169C350 169 345 134 378 134 M345 191C350 191 345 134 378 134 H1082m-10-6 10 6-10 6 M504 116q5 0 8 9t9 9"/>
             <path class="lifecycle-route" d="M768 46V32q0-12-12-12H439q-12 0-12 12v8"/>
             <path class="lifecycle-arrowhead" d="m423 36 4 4 4-4"/>
             <g class="intelligence-flow-dots">
