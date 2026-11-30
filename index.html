@@ -489,9 +489,18 @@ dialog p{color:var(--muted)}
 .engine-dashboard .intelligence-channels li{gap:.28rem}
 .engine-dashboard .intelligence-channels :is(svg,img){width:13px;height:13px}
 .engine-dashboard .intelligence-crm-channels{left:30.7%}
-.engine-dashboard .intelligence-crm small{font-size:.58rem}
-.engine-dashboard .intelligence-coin{width:36px;height:36px;font-size:.92rem}
+.engine-dashboard .intelligence-coin,.engine-dashboard .intelligence-coin-stack{width:36px;height:36px}
+.engine-dashboard .intelligence-coin{font-size:.92rem}
+.engine-dashboard .intelligence-coin-stack::before,.engine-dashboard .intelligence-coin-stack::after{width:34px;left:7px;bottom:-2px}
+.engine-dashboard .intelligence-coin-stack::after{left:4px;bottom:-1px}
 .engine-dashboard .intelligence-spend,.engine-dashboard .intelligence-revenue{top:112px}
+}
+@media(min-width:1000px){
+.intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
+.intelligence-map .intelligence-demand{left:16.16%;width:12.6%}
+.intelligence-map .intelligence-crm-channels{left:31.25%;width:10.75%}
+.intelligence-map .intelligence-crm-channels .intelligence-channels{margin-top:4px}
+.intelligence-website h4{display:inline-block;margin-top:15px;padding:3px 5px;border:1px solid #a3b5a5;border-radius:5px;background:#edf2eb}
 }
 </style>
 </head>
@@ -686,7 +695,7 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M345 103C350 103 345 134 378 134 M345 125C350 125 353 134 378 134 M345 147C350 147 353 134 378 134 M345 169C350 169 345 134 378 134 M345 191C350 191 345 134 378 134 H1082m-10-6 10 6-10 6 M504 116q5 0 8 9t9 9"/>
+            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M345 103C362 103 356 134 378 134 M345 125C358 125 362 134 378 134 M345 147C358 147 362 134 378 134 M345 169C362 169 356 134 378 134 M345 191C369 191 350 134 378 134 H1082m-10-6 10 6-10 6 M504 116q5 0 8 9t9 9"/>
             <path class="lifecycle-route" d="M768 46V32q0-12-12-12H439q-12 0-12 12v8"/>
             <path class="lifecycle-arrowhead" d="m423 36 4 4 4-4"/>
             <g class="intelligence-flow-dots">
@@ -725,8 +734,7 @@ THE SOFTWARE.
             <h4>Website</h4>
           </div>
           <div class="intelligence-crm">
-            <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot CRM</h4>
-            <small>Tracks website and sales conversions</small>
+            <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot</h4>
           </div>
           <ol class="intelligence-stages" role="list" aria-label="Illustrative sales journey">
             <li>Lead</li>
