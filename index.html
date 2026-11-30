@@ -341,7 +341,7 @@ dialog p{color:var(--muted)}
 .intelligence-journey-dot{fill:#315c46}
 @media(prefers-reduced-motion:reduce){.intelligence-flow-dots{display:none}}
 @media(min-width:1000px){
-.intelligence-map{height:240px}
+.intelligence-map{height:252px}
 .intelligence-routes{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .intelligence-routes path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
 .intelligence-routes .journey-route{stroke:#5d7968;stroke-width:2}
@@ -480,10 +480,10 @@ dialog p{color:var(--muted)}
 .intelligence .engine-dashboard-bar h3{margin:0;font-size:.86rem;letter-spacing:0}
 .engine-dashboard .intelligence-map::before{inset:0;border:0;border-radius:0;background:#f8faf7}
 @media(min-width:1150px){
-.engine-dashboard{aspect-ratio:16/9;padding:0;border:0;border-radius:14px;background:#242527 url("engine-manhattan-office.webp") center / cover no-repeat;box-shadow:none}
+.engine-dashboard{aspect-ratio:1.68;padding:0;border:0;border-radius:14px;background:#242527 url("engine-manhattan-office.webp") center / 100% 100% no-repeat;box-shadow:none}
 .engine-dashboard::before{display:none}
 .engine-dashboard-screen{position:absolute;inset:36.55% 17.94% 14.57% 17.8%;display:grid;grid-template-rows:auto minmax(0,1fr);border:0;border-radius:5px}
-.engine-dashboard .intelligence-map{align-self:center;height:240px}
+.engine-dashboard .intelligence-map{align-self:center;height:252px}
 .engine-dashboard .intelligence-map h4{font-size:.78rem}
 .engine-dashboard .intelligence-channels,.engine-dashboard .intelligence-stages{font-size:.75rem}
 .engine-dashboard .intelligence-channels li{gap:.28rem}
@@ -498,7 +498,7 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
 .intelligence-map .intelligence-demand{left:16.16%;width:12.6%}
-.intelligence-map .intelligence-crm-channels{left:31.25%;width:10.75%}
+.intelligence-map .intelligence-crm-channels{left:31.25%;top:156px;width:10.75%}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{margin-top:3px}
 .intelligence-map .intelligence-crm-channels li{height:18px}
 .intelligence-website h4{display:inline-block;margin-top:15px;padding:3px 5px;border:1px solid #a3b5a5;border-radius:5px;background:#edf2eb}
@@ -695,10 +695,10 @@ THE SOFTWARE.
           <div class="engine-dashboard-screen">
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
-          <svg class="intelligence-routes" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M345 103C362 103 356 134 378 134 M345 125C358 125 362 134 378 134 M345 147C358 147 362 134 378 134 M345 169C362 169 356 134 378 134 M345 191C369 191 350 134 378 134 H1082m-10-6 10 6-10 6 M504 116q5 0 8 9t9 9"/>
-            <path class="lifecycle-route" d="M768 46V32q0-12-12-12H439q-12 0-12 12v8"/>
-            <path class="lifecycle-arrowhead" d="m423 36 4 4 4-4"/>
+          <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
+            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M345 103C362 103 356 134 378 134 M345 125C358 125 362 134 378 134 M345 147C358 147 362 134 378 134 M345 169C362 169 356 134 378 134 M345 191C369 191 350 134 378 134 H1082m-10-6 10 6-10 6 M440 156v-6q0-16 16-16"/>
+            <path class="lifecycle-route" d="M768 176v29q0 14-14 14H504"/>
+            <path class="lifecycle-arrowhead" d="m511 215-7 4 7 4"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
@@ -737,13 +737,13 @@ THE SOFTWARE.
           <div class="intelligence-crm">
             <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot</h4>
           </div>
-          <ol class="intelligence-stages" role="list" aria-label="Illustrative sales journey">
+          <ol class="intelligence-stages" role="list" aria-label="HubSpot lifecycle stages">
             <li>Lead</li>
             <li>Opportunity</li>
-            <li>Won</li>
+            <li>Customer</li>
           </ol>
           <div class="intelligence-revenue">
-            <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Revenue</h4>
+            <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Lifetime revenue</h4>
           </div>
         </figure>
           </div>
