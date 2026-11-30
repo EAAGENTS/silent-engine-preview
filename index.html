@@ -353,7 +353,7 @@ dialog p{color:var(--muted)}
 :is(.intelligence-demand,.intelligence-crm-channels) h4 span{display:block}
 .intelligence-channels{margin-top:10px;gap:0}
 .intelligence-channels li{height:22px}
-.intelligence-website{left:43%;top:129px;transform:translateX(-50%);width:12%;text-align:center}
+.intelligence-website{left:40.5%;top:129px;transform:translateX(-50%);width:12%;text-align:center}
 .intelligence-website h4,.intelligence-stages li{padding-top:19px}
 .intelligence-website::before,.intelligence-stages li::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translateX(-50%)}
 .intelligence-crm{left:49%;top:82px;transform:translateX(-50%);display:grid;align-content:center;width:104px;height:104px;text-align:center;border:1px solid #a3b5a5;border-radius:50%;background:#f9fbf8;box-shadow:0 0 0 7px #dce6dcaa}
@@ -498,9 +498,10 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
 .intelligence-map .intelligence-demand{left:16.16%;width:12.6%}
-.intelligence-map .intelligence-crm-channels{left:34%;top:169px;width:14%}
+.intelligence-map .intelligence-crm-channels{left:47%;top:40px;width:34%;height:52px;border-radius:7px 7px 0 0;text-align:center}
+.intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
-.intelligence-map .intelligence-crm-channels .intelligence-channels{margin-top:3px}
+.intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
 .intelligence-map .intelligence-crm-channels li{height:18px}
 .intelligence-website h4{display:inline-block;margin-top:15px;padding:3px 5px;border:1px solid #a3b5a5;border-radius:5px;background:#edf2eb}
 }
@@ -697,9 +698,9 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H185m-8-4 8 4-8 4 M345 134H1072m-8-4 8 4-8 4 M454 169v-19q0-16 16-16"/>
-            <path class="lifecycle-route" d="M768 176v29q0 14-14 14H576"/>
-            <path class="lifecycle-arrowhead" d="m584 215-8 4 8 4"/>
+            <path class="journey-route" d="M120 134H185m-8-4 8 4-8 4 M345 134H1072m-8-4 8 4-8 4"/>
+            <path class="lifecycle-route" d="M564 65H466q-16 0-16 16v40q0 13-13 13"/>
+            <path class="lifecycle-arrowhead" d="m441 130-4 4 4 4"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
