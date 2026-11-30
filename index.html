@@ -353,7 +353,7 @@ dialog p{color:var(--muted)}
 :is(.intelligence-demand,.intelligence-crm-channels) h4 span{display:block}
 .intelligence-channels{margin-top:10px;gap:0}
 .intelligence-channels li{height:22px}
-.intelligence-website{left:40.5%;top:129px;transform:translateX(-50%);width:12%;text-align:center}
+.intelligence-website{left:43%;top:134px;transform:translate(-50%,-50%);width:12%;text-align:center}
 .intelligence-website h4,.intelligence-stages li{padding-top:19px}
 .intelligence-website::before,.intelligence-stages li::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translateX(-50%)}
 .intelligence-crm{left:49%;top:82px;transform:translateX(-50%);display:grid;align-content:center;width:104px;height:104px;text-align:center;border:1px solid #a3b5a5;border-radius:50%;background:#f9fbf8;box-shadow:0 0 0 7px #dce6dcaa}
@@ -502,7 +502,8 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
 .intelligence-map .intelligence-crm-channels li{height:18px}
-.intelligence-map .intelligence-website h4{display:inline-block;margin-top:15px;padding:7px 14px;font-size:.85rem;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
+.intelligence-map .intelligence-website::before{display:none}
+.intelligence-map .intelligence-website h4{display:inline-block;margin:0;padding:7px 14px;font-size:.85rem;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
 }
 </style>
 </head>
@@ -698,7 +699,7 @@ THE SOFTWARE.
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M120 134H185m-8-4 8 4-8 4 M345 134H1072m-8-4 8 4-8 4"/>
-            <path class="lifecycle-route" d="M600 65H456q-26 0-26 24v21q0 24 26 24h12"/>
+            <path class="lifecycle-route" d="M600 65H440q-26 0-26 24v21q0 24 26 24"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
