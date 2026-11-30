@@ -479,6 +479,18 @@ dialog p{color:var(--muted)}
 .engine-dashboard-bar{padding:.55rem .9rem;border-bottom:1px solid #cdd5cc;background:#e7ece6}
 .intelligence .engine-dashboard-bar h3{margin:0;font-size:.86rem;letter-spacing:0}
 .engine-dashboard .intelligence-map::before{inset:0;border:0;border-radius:0;background:#f8faf7}
+@media(min-width:1150px){
+.engine-dashboard{aspect-ratio:16/9;padding:0;border:0;border-radius:14px;background:#242527 url("engine-manhattan-office.webp") center / cover no-repeat;box-shadow:none}
+.engine-dashboard::before{display:none}
+.engine-dashboard-screen{position:absolute;inset:36.55% 17.94% 14.57% 17.8%;display:grid;grid-template-rows:auto minmax(0,1fr);border:0;border-radius:5px}
+.engine-dashboard .intelligence-map{align-self:center;height:240px}
+.engine-dashboard .intelligence-map h4{font-size:.78rem}
+.engine-dashboard .intelligence-channels,.engine-dashboard .intelligence-stages{font-size:.68rem}
+.engine-dashboard .intelligence-crm-channels{left:30.7%}
+.engine-dashboard .intelligence-crm small{font-size:.58rem}
+.engine-dashboard .intelligence-coin{width:36px;height:36px;font-size:.92rem}
+.engine-dashboard .intelligence-spend,.engine-dashboard .intelligence-revenue{top:112px}
+}
 </style>
 </head>
 <body id="top">
@@ -672,17 +684,17 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M306 103C330 103 332 134 368 134 M306 125C334 125 336 134 368 134 M306 147C334 147 336 134 368 134 M306 169C330 169 332 134 368 134 M306 191C327 191 333 134 368 134 H1082m-10-6 10 6-10 6 M478 114q11 0 15 10t14 10"/>
+            <path class="journey-route" d="M120 134H194m-7-4 7 4-7 4 M335 103C350 103 345 134 378 134 M335 125C350 125 353 134 378 134 M335 147C350 147 353 134 378 134 M335 169C350 169 345 134 378 134 M335 191C350 191 345 134 378 134 H1082m-10-6 10 6-10 6 M486 116q8 0 11 9t10 9"/>
             <path class="lifecycle-route" d="M768 46V32q0-12-12-12H439q-12 0-12 12v8"/>
             <path class="lifecycle-arrowhead" d="m423 36 4 4 4-4"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M368 134H1082"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M378 134H1082"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
               </circle>
               <circle class="intelligence-journey-dot" r="2.6" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M368 134H1082"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M378 134H1082"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
               </circle>
             </g>
