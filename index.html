@@ -352,7 +352,7 @@ dialog p{color:var(--muted)}
 :is(.intelligence-demand,.intelligence-crm-channels) h4 span{display:block}
 .intelligence-channels{margin-top:10px;gap:0}
 .intelligence-channels li{height:22px}
-.intelligence-website{left:41.75%;top:82px;transform:translateX(-50%);width:12%;text-align:center}
+.intelligence-website{left:41.75%;top:76px;transform:translateX(-50%);width:12%;text-align:center}
 .intelligence-website h4,.intelligence-stages li{padding-top:19px}
 .intelligence-website::before,.intelligence-stages li::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translateX(-50%)}
 .intelligence-crm{left:49%;top:82px;transform:translateX(-50%);display:grid;align-content:center;width:104px;height:104px;text-align:center;border:1px solid #a3b5a5;border-radius:50%;background:#f9fbf8;box-shadow:0 0 0 7px #dce6dcaa}
@@ -428,7 +428,7 @@ dialog p{color:var(--muted)}
 .engine-economics dd small{display:block;font-weight:500;color:var(--muted)}
 .intelligence-crm small{display:block;color:#52675c;font-weight:550;font-size:.67rem;margin-top:.22rem}
 @media(min-width:1000px){
-.intelligence-map .intelligence-crm{left:68.5%;top:82px;width:31%;height:94px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
+.intelligence-map .intelligence-crm{left:68.5%;top:76px;width:31%;height:100px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
 .intelligence-map .intelligence-crm h4{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.83rem}
 }
 @media(max-width:600px){
@@ -481,14 +481,14 @@ dialog p{color:var(--muted)}
 }
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
-.intelligence-map .intelligence-demand{left:15.5%;top:76px;width:15%;height:100px;text-align:center;background:linear-gradient(#5d7968,#5d7968) left 50% top 56px / 100% 2px no-repeat,linear-gradient(#edf2eb 57px,#fff 57px)}
-.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:52px;background:#dfe9df;border-radius:7px 7px 0 0;text-align:center}
+.intelligence-map .intelligence-demand{left:15.5%;top:76px;width:15%;height:100px;text-align:center;background:linear-gradient(#edf2eb 57px,#fff 57px)}
+.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:46px;background:#dfe9df;border-radius:7px 7px 0 0;text-align:center}
 .intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
 .intelligence-map .intelligence-crm-channels li{height:18px}
-.intelligence-map .intelligence-website{height:94px;border:1px solid #a3b5a5;border-radius:7px;background:linear-gradient(#5d7968,#5d7968) left 50% top 50px / 100% 2px no-repeat,linear-gradient(#edf2eb 51px,#fff 51px)}
-.intelligence-map .intelligence-website::before{top:51px;transform:translate(-50%,-50%)}
+.intelligence-map .intelligence-website{height:100px;border:1px solid #a3b5a5;border-radius:7px;background:linear-gradient(#edf2eb 57px,#fff 57px)}
+.intelligence-map .intelligence-website::before{top:57px;transform:translate(-50%,-50%)}
 .intelligence-map .intelligence-website h4{justify-content:center;padding-top:8px;font-size:.78rem}
 }
 .intelligence-website h4{display:flex;align-items:center;gap:.25rem}
@@ -498,7 +498,7 @@ dialog p{color:var(--muted)}
 .intelligence-clicks::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translate(-50%,-50%)}
 }
 @media(min-width:1000px){
-.intelligence-traffic{position:absolute;top:65px;inset-inline:0;text-align:center}
+.intelligence-traffic{position:absolute;top:71px;inset-inline:0;text-align:center}
 }
 @media(min-width:1150px){
 .engine-dashboard :is(.intelligence-traffic,.intelligence-clicks){font-size:.75rem}
@@ -523,12 +523,19 @@ dialog p{color:var(--muted)}
 @media(max-width:999px){.intelligence-map .intelligence-demand .intelligence-channels{justify-content:flex-start;gap:.45rem}}
 @media(min-width:1000px){
 .intelligence-map .intelligence-crm{padding-top:6px;isolation:isolate}
-.intelligence-map .intelligence-crm::before{content:"";position:absolute;inset:0 0 auto;height:50px;z-index:-1;background:#edf2eb;pointer-events:none}
+.intelligence-map .intelligence-crm::before{content:"";position:absolute;inset:0 0 auto;height:57px;z-index:-1;background:#edf2eb;pointer-events:none}
 .intelligence-map .intelligence-website h4,.intelligence-map .intelligence-crm h4{padding-top:15px}
 .intelligence-map .intelligence-demand .intelligence-channels{gap:3px;margin-top:9px}
 }
 .intelligence-crm-channels li{position:relative}
 .intelligence-map .intelligence-crm-channels .intelligence-channels svg{width:17px;height:17px}
+@media(min-width:1000px){
+.intelligence-map .intelligence-routes{z-index:1}
+.intelligence-map :is(.intelligence-clicks,.intelligence-stages li),.intelligence-map .intelligence-website{z-index:2}
+.intelligence-map .intelligence-website{z-index:auto;left:35.75%;transform:none}
+.intelligence-map .intelligence-website::before{z-index:2}
+}
+@media(min-width:1150px){.engine-dashboard .intelligence-map{top:12px}}
 </style>
 </head>
 <body id="top">
@@ -723,7 +730,7 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H178m-8-4 8 4-8 4 M366 134H1066m-8-4 8 4-8 4"/>
+            <path class="journey-route" d="M120 134H178m-8-4 8 4-8 4 M186 134H1066m-8-4 8 4-8 4"/>
             <path class="lifecycle-route" d="M636 56H416q-26 0-26 24v30q0 24 26 24"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
