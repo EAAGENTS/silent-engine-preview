@@ -332,7 +332,6 @@ dialog p{color:var(--muted)}
 .intelligence-channels{display:grid;gap:.32rem;margin:.45rem 0 0;padding:0;list-style:none;font-size:.79rem}
 .intelligence-channels li{display:flex;align-items:center;gap:.43rem;line-height:1.3}
 .intelligence-channels :is(svg,img){display:block;flex:none;width:15px;height:15px}
-.intelligence-crm img{display:block;width:30px;height:30px;margin:0 auto .16rem;border-radius:50%}
 .intelligence-crm h4{white-space:nowrap}
 .intelligence-stages{margin:0;padding:0;list-style:none;font-size:.77rem;font-weight:680}
 .intelligence-stages li{line-height:1.2}
@@ -371,7 +370,6 @@ dialog p{color:var(--muted)}
 .intelligence-revenue{padding-bottom:0}
 .intelligence-channels{grid-template-columns:repeat(2,minmax(0,max-content));gap:.25rem .85rem;margin-top:.3rem}
 .intelligence-crm h4{display:flex;align-items:center;gap:.35rem}
-.intelligence-crm img{width:20px;height:20px;margin:0}
 .intelligence-stages{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem}
 .intelligence-stages li+li::before{content:"→";margin-inline-end:.45rem;color:#556c5b}
 .intelligence-map p{max-width:34ch}
@@ -432,7 +430,6 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map .intelligence-crm{left:67%;top:82px;width:31%;height:94px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
 .intelligence-map .intelligence-crm h4{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.83rem}
-.intelligence-map .intelligence-crm img{width:21px;height:21px;margin:0}
 }
 @media(max-width:600px){
 .engine-economics,.engine-economics dl{grid-template-columns:1fr 1fr}
@@ -495,7 +492,6 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-website h4{justify-content:center;padding-top:8px;font-size:.78rem}
 }
 .intelligence-website h4{display:flex;align-items:center;gap:.25rem}
-.intelligence-website-icon{flex:none}
 .intelligence-traffic,.intelligence-clicks{display:block;font-size:.77rem;font-weight:680;line-height:1.2}
 @media(min-width:1000px){
 .intelligence-clicks{position:absolute;top:51px;left:50%;transform:translateX(-50%);padding-top:14px}
@@ -528,9 +524,8 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map .intelligence-crm{padding-top:6px;isolation:isolate}
 .intelligence-map .intelligence-crm::before{content:"";position:absolute;inset:0 0 auto;height:50px;z-index:-1;background:#edf2eb;pointer-events:none}
-.intelligence-map .intelligence-website h4,.intelligence-map .intelligence-crm h4{flex-direction:column-reverse;gap:2px;padding-top:5px}
-.intelligence-map .intelligence-website-icon,.intelligence-map .intelligence-crm img{width:18px;height:18px}
-.intelligence-map .intelligence-demand .intelligence-channels{gap:3px;margin-top:3px}
+.intelligence-map .intelligence-website h4,.intelligence-map .intelligence-crm h4{padding-top:15px}
+.intelligence-map .intelligence-demand .intelligence-channels{gap:3px;margin-top:6px}
 }
 </style>
 </head>
@@ -762,11 +757,11 @@ THE SOFTWARE.
             </ul>
           </div>
           <div class="intelligence-website">
-            <h4><svg class="intelligence-website-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 9h18M6 7h1m2 0h1"/></svg>Website</h4>
+            <h4>Website</h4>
             <span class="intelligence-traffic">Traffic</span>
           </div>
           <div class="intelligence-crm">
-            <h4><img src="hubspot-mark.png" width="30" height="30" alt="">HubSpot</h4>
+            <h4>HubSpot</h4>
           </div>
           <ol class="intelligence-stages" role="list" aria-label="HubSpot lifecycle stages">
             <li>Lead</li>
