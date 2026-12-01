@@ -484,13 +484,13 @@ dialog p{color:var(--muted)}
 }
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
-.intelligence-map .intelligence-demand{left:16.16%;top:91.5px;width:14%;height:85px;text-align:center;background:linear-gradient(#5d7968,#5d7968) center / 100% 2px no-repeat,#edf2eb}
+.intelligence-map .intelligence-demand{left:16.16%;top:91.5px;width:14%;height:85px;text-align:center;background:linear-gradient(#5d7968,#5d7968) center / 100% 2px no-repeat,linear-gradient(#edf2eb 50%,#fff 50%)}
 .intelligence-map .intelligence-crm-channels{left:50%;top:40px;width:31%;height:52px;border-radius:7px 7px 0 0;text-align:center}
 .intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
 .intelligence-map .intelligence-crm-channels li{height:18px}
-.intelligence-map .intelligence-website{height:85px;border:1px solid #a3b5a5;border-radius:7px;background:linear-gradient(#5d7968,#5d7968) center / 100% 2px no-repeat,#f1f5f0}
+.intelligence-map .intelligence-website{height:85px;border:1px solid #a3b5a5;border-radius:7px;background:linear-gradient(#5d7968,#5d7968) center / 100% 2px no-repeat,linear-gradient(#edf2eb 50%,#fff 50%)}
 .intelligence-map .intelligence-website::before{top:50%;transform:translate(-50%,-50%)}
 .intelligence-map .intelligence-website h4{justify-content:center;padding-top:8px;font-size:.78rem}
 }
@@ -517,8 +517,13 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-demand .intelligence-channels{display:flex;justify-content:center;gap:clamp(2px,.45vw,8px);margin-top:0}
 .intelligence-map .intelligence-demand .intelligence-channels li{position:relative;height:15px}
 .intelligence-demand .intelligence-channels li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.engine-dashboard .intelligence-demand h4{font-size:.67rem;white-space:nowrap;letter-spacing:-.02em}
-.engine-dashboard .intelligence-demand .intelligence-channels :is(svg,img){width:12px;height:12px}
+.engine-dashboard .intelligence-map .intelligence-demand h4,.engine-dashboard .intelligence-map .intelligence-crm-channels h4{font-size:.78rem}
+.engine-dashboard .intelligence-demand .intelligence-channels :is(svg,img){width:15px;height:15px}
+@media(min-width:1000px){
+.intelligence-map .intelligence-demand{padding-top:4px}
+.intelligence-map .intelligence-demand h4{line-height:16px}
+.intelligence-map .intelligence-demand .intelligence-channels{gap:clamp(2px,.3vw,5px)}
+}
 @media(max-width:999px){.intelligence-map .intelligence-demand .intelligence-channels{justify-content:flex-start;gap:.45rem}}
 </style>
 </head>
