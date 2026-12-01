@@ -735,8 +735,20 @@ THE SOFTWARE.
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M138 134H1062"/>
             <path style="fill:#5d7968" d="M138 127.5l13 6.5-13 6.5z M1053 127.5l13 6.5-13 6.5z"/>
-            <path class="lifecycle-route" d="M636 56H416q-26 0-26 24v30q0 24 26 24"/>
+            <path id="intelligence-crm-route" class="lifecycle-route" d="M636 56H416q-26 0-26 24v30q0 24 26 24"/>
             <g class="intelligence-flow-dots">
+              <circle class="intelligence-journey-dot" r="2.5" opacity="0">
+                <animateMotion begin="0s" dur="4s" repeatCount="indefinite">
+                  <mpath href="#intelligence-crm-route"/>
+                </animateMotion>
+                <animate attributeName="opacity" begin="0s" dur="4s" repeatCount="indefinite" values="0;.72;.72;0" keyTimes="0;.1;.9;1"/>
+              </circle>
+              <circle class="intelligence-journey-dot" r="2.5" opacity="0">
+                <animateMotion begin="-2s" dur="4s" repeatCount="indefinite">
+                  <mpath href="#intelligence-crm-route"/>
+                </animateMotion>
+                <animate attributeName="opacity" begin="-2s" dur="4s" repeatCount="indefinite" values="0;.72;.72;0" keyTimes="0;.1;.9;1"/>
+              </circle>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
                 <animateMotion begin="0s" dur="6.4s" repeatCount="indefinite" path="M151 134H1053"/>
                 <animate attributeName="opacity" begin="0s" dur="6.4s" repeatCount="indefinite" values="0;.8;.8;0" keyTimes="0;.08;.92;1"/>
