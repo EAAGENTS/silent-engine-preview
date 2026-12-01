@@ -352,14 +352,14 @@ dialog p{color:var(--muted)}
 :is(.intelligence-demand,.intelligence-crm-channels) h4 span{display:block}
 .intelligence-channels{margin-top:10px;gap:0}
 .intelligence-channels li{height:22px}
-.intelligence-website{left:40%;top:82px;transform:translateX(-50%);width:12%;text-align:center}
+.intelligence-website{left:41.75%;top:82px;transform:translateX(-50%);width:12%;text-align:center}
 .intelligence-website h4,.intelligence-stages li{padding-top:19px}
 .intelligence-website::before,.intelligence-stages li::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translateX(-50%)}
 .intelligence-crm{left:49%;top:82px;transform:translateX(-50%);display:grid;align-content:center;width:104px;height:104px;text-align:center;border:1px solid #a3b5a5;border-radius:50%;background:#f9fbf8;box-shadow:0 0 0 7px #dce6dcaa}
 .intelligence-stages li{top:129px;transform:translateX(-50%);width:9%;text-align:center}
-.intelligence-stages li:nth-child(1){left:56.5%}
-.intelligence-stages li:nth-child(2){left:67%}
-.intelligence-stages li:nth-child(3){left:77.5%}
+.intelligence-stages li:nth-child(1){left:58%}
+.intelligence-stages li:nth-child(2){left:68.5%}
+.intelligence-stages li:nth-child(3){left:79%}
 .intelligence-revenue{right:1.75%;top:105px;width:10.5%;text-align:center}
 }
 @media(max-width:999px){
@@ -428,7 +428,7 @@ dialog p{color:var(--muted)}
 .engine-economics dd small{display:block;font-weight:500;color:var(--muted)}
 .intelligence-crm small{display:block;color:#52675c;font-weight:550;font-size:.67rem;margin-top:.22rem}
 @media(min-width:1000px){
-.intelligence-map .intelligence-crm{left:67%;top:82px;width:31%;height:94px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
+.intelligence-map .intelligence-crm{left:68.5%;top:82px;width:31%;height:94px;border-radius:9px;background:#ffffff35;box-shadow:none;align-content:start;padding-top:.6rem;z-index:-1}
 .intelligence-map .intelligence-crm h4{display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.83rem}
 }
 @media(max-width:600px){
@@ -481,8 +481,8 @@ dialog p{color:var(--muted)}
 }
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
-.intelligence-map .intelligence-demand{left:15.5%;top:82px;width:15%;height:94px;text-align:center;background:linear-gradient(#5d7968,#5d7968) left 50% top 50px / 100% 2px no-repeat,linear-gradient(#edf2eb 51px,#fff 51px)}
-.intelligence-map .intelligence-crm-channels{left:51.5%;top:31px;width:31%;height:52px;background:#dfe9df;border-radius:7px 7px 0 0;text-align:center}
+.intelligence-map .intelligence-demand{left:15.5%;top:76px;width:15%;height:100px;text-align:center;background:linear-gradient(#5d7968,#5d7968) left 50% top 56px / 100% 2px no-repeat,linear-gradient(#edf2eb 57px,#fff 57px)}
+.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:52px;background:#dfe9df;border-radius:7px 7px 0 0;text-align:center}
 .intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
@@ -494,7 +494,7 @@ dialog p{color:var(--muted)}
 .intelligence-website h4{display:flex;align-items:center;gap:.25rem}
 .intelligence-traffic,.intelligence-clicks{display:block;font-size:.77rem;font-weight:680;line-height:1.2}
 @media(min-width:1000px){
-.intelligence-clicks{position:absolute;top:51px;left:50%;transform:translateX(-50%);padding-top:14px}
+.intelligence-clicks{position:absolute;top:57px;left:50%;transform:translateX(-50%);padding-top:14px}
 .intelligence-clicks::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translate(-50%,-50%)}
 }
 @media(min-width:1000px){
@@ -512,7 +512,7 @@ dialog p{color:var(--muted)}
 @keyframes engine-tap-feedback{0%{box-shadow:0 0 0 2px #54746290}100%{box-shadow:0 0 0 10px #54746200}}
 .intelligence-map .intelligence-demand .intelligence-channels{display:flex;justify-content:center;gap:clamp(2px,.45vw,8px);margin-top:0}
 .intelligence-map .intelligence-demand .intelligence-channels li{position:relative;height:15px}
-.intelligence-demand .intelligence-channels li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(.intelligence-demand,.intelligence-crm-channels) .intelligence-channels li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .engine-dashboard .intelligence-map .intelligence-demand h4,.engine-dashboard .intelligence-map .intelligence-crm-channels h4{font-size:.78rem}
 .engine-dashboard .intelligence-demand .intelligence-channels :is(svg,img){width:15px;height:15px}
 @media(min-width:1000px){
@@ -525,8 +525,10 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-crm{padding-top:6px;isolation:isolate}
 .intelligence-map .intelligence-crm::before{content:"";position:absolute;inset:0 0 auto;height:50px;z-index:-1;background:#edf2eb;pointer-events:none}
 .intelligence-map .intelligence-website h4,.intelligence-map .intelligence-crm h4{padding-top:15px}
-.intelligence-map .intelligence-demand .intelligence-channels{gap:3px;margin-top:6px}
+.intelligence-map .intelligence-demand .intelligence-channels{gap:3px;margin-top:9px}
 }
+.intelligence-crm-channels li{position:relative}
+.intelligence-map .intelligence-crm-channels .intelligence-channels svg{width:17px;height:17px}
 </style>
 </head>
 <body id="top">
@@ -721,16 +723,16 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H178m-8-4 8 4-8 4 M366 134H1072m-8-4 8 4-8 4"/>
-            <path class="lifecycle-route" d="M618 56H398q-26 0-26 24v30q0 24 26 24"/>
+            <path class="journey-route" d="M120 134H178m-8-4 8 4-8 4 M366 134H1066m-8-4 8 4-8 4"/>
+            <path class="lifecycle-route" d="M636 56H416q-26 0-26 24v30q0 24 26 24"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M366 134H1072"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M366 134H1066"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
               </circle>
               <circle class="intelligence-journey-dot" r="2.6" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M366 134H1072"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M366 134H1066"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
               </circle>
             </g>
@@ -752,8 +754,8 @@ THE SOFTWARE.
           <div class="intelligence-crm-channels">
             <h4><span>CRM</span> channels</h4>
             <ul class="intelligence-channels">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg>WhatsApp</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></li>
             </ul>
           </div>
           <div class="intelligence-website">
