@@ -343,7 +343,7 @@ dialog p{color:var(--muted)}
 .intelligence-map{height:252px}
 .intelligence-routes{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .intelligence-routes path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.intelligence-routes .journey-route{stroke:#5d7968;stroke-width:2}
+.intelligence-routes .journey-route{stroke:#5d7968;stroke-width:2;stroke-linecap:butt}
 .intelligence-spend,.intelligence-demand,.intelligence-website,.intelligence-crm,.intelligence-revenue,.intelligence-stages li{position:absolute}
 .intelligence-spend{left:2.5%;top:105px;width:11%;text-align:center}
 .intelligence-demand{left:17%;top:46px}
@@ -733,18 +733,25 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M142 134H1062"/>
+            <path class="journey-route" d="M138 134H1062"/>
             <path style="fill:#5d7968" d="M138 127.5l13 6.5-13 6.5z M1053 127.5l13 6.5-13 6.5z"/>
             <path class="lifecycle-route" d="M636 56H416q-26 0-26 24v30q0 24 26 24"/>
             <g class="intelligence-flow-dots">
-              <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M366 134H1066"/>
-                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
+                <animateMotion begin="0s" dur="6.4s" repeatCount="indefinite" path="M151 134H1053"/>
+                <animate attributeName="opacity" begin="0s" dur="6.4s" repeatCount="indefinite" values="0;.8;.8;0" keyTimes="0;.08;.92;1"/>
               </circle>
-              <circle class="intelligence-journey-dot" r="2.6" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M366 134H1066"/>
-                <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
+              <circle class="intelligence-journey-dot" r="2.5" opacity="0">
+                <animateMotion begin="-1.6s" dur="6.4s" repeatCount="indefinite" path="M151 134H1053"/>
+                <animate attributeName="opacity" begin="-1.6s" dur="6.4s" repeatCount="indefinite" values="0;.8;.8;0" keyTimes="0;.08;.92;1"/>
+              </circle>
+              <circle class="intelligence-journey-dot" r="3" opacity="0">
+                <animateMotion begin="-3.2s" dur="6.4s" repeatCount="indefinite" path="M151 134H1053"/>
+                <animate attributeName="opacity" begin="-3.2s" dur="6.4s" repeatCount="indefinite" values="0;.8;.8;0" keyTimes="0;.08;.92;1"/>
+              </circle>
+              <circle class="intelligence-journey-dot" r="2.5" opacity="0">
+                <animateMotion begin="-4.8s" dur="6.4s" repeatCount="indefinite" path="M151 134H1053"/>
+                <animate attributeName="opacity" begin="-4.8s" dur="6.4s" repeatCount="indefinite" values="0;.8;.8;0" keyTimes="0;.08;.92;1"/>
               </circle>
             </g>
           </svg>
@@ -1331,17 +1338,6 @@ THE SOFTWARE.
   }
   updateEngineEconomics();
   engineEconomics.closest('.engine-calculator').hidden = false;
-
-  const engineMap = document.querySelector('.intelligence-map');
-  const flowStart = document.querySelector('#intelligence-flow-start');
-  if (flowStart && 'IntersectionObserver' in window && matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)').matches) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      flowStart.beginElement?.();
-      observer.disconnect();
-    }, {threshold: 0.35});
-    observer.observe(engineMap);
-  }
 
   const bookingDialog = document.querySelector('dialog');
   const bookingCalendar = bookingDialog.querySelector('.booking-calendar');
