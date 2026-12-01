@@ -240,9 +240,9 @@ h3{font-size:1.5rem;margin-bottom:.65rem}
 .section-intro-band+.wrap{margin-inline:auto;margin-top:clamp(2.5rem,4.4vw,3.65rem)}
 #approach-title{font-size:clamp(1.65rem,3.7vw,3.45rem)}
 @media(max-width:600px){#approach-title{font-size:clamp(1.125rem,5.5vw,1.85rem)}}
-:is(#approach,.offers,.team) .intro{display:block}
-:is(#approach,.offers,.team) .intro>p{margin-top:.66rem;max-width:58ch}
-:is(#approach,.offers) .intro>p{max-width:90ch}
+:is(#approach,.case-studies,.offers,.team) .intro{display:block}
+:is(#approach,.case-studies,.offers,.team) .intro>p{margin-top:.66rem;max-width:58ch}
+:is(#approach,.case-studies,.offers) .intro>p{max-width:90ch}
 .intro>p,.section-copy{margin:0;color:var(--muted);max-width:48ch}
 .steps,.packages{display:grid;gap:1rem}
 .steps{grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;list-style:none}
@@ -886,11 +886,8 @@ THE SOFTWARE.
   <section class="section case-studies" id="case-studies" aria-labelledby="case-studies-title">
     <div class="section-intro-band">
       <div class="wrap intro">
-        <div>
-          <p class="eyebrow">Results</p>
-          <h2 id="case-studies-title">Case studies</h2>
-          <p>How companies on HubSpot grow revenue.</p>
-        </div>
+        <div><p class="eyebrow">Results</p><h2 id="case-studies-title">Case studies</h2></div>
+        <p>How companies grow revenue by connecting marketing and sales in HubSpot.</p>
       </div>
     </div>
     <div class="wrap">
@@ -922,7 +919,7 @@ THE SOFTWARE.
   <section class="section offers" id="packages" aria-labelledby="packages-title">
     <div class="section-intro-band">
       <div class="wrap intro">
-        <div><p class="eyebrow">Packages &amp; pricing</p><h2 id="packages-title">Build a better revenue engine</h2></div>
+        <div><p class="eyebrow">Packages &amp; pricing</p><h2 id="packages-title">How we can work together</h2></div>
         <p>Find what’s costing you deals, fix it, and scale what works.</p>
       </div>
     </div>
