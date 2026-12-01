@@ -484,7 +484,7 @@ dialog p{color:var(--muted)}
 }
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
-.intelligence-map .intelligence-demand{left:16.16%;width:14%;height:52px;text-align:center}
+.intelligence-map .intelligence-demand{left:16.16%;top:91.5px;width:14%;height:85px;text-align:center;background:linear-gradient(#5d7968,#5d7968) center / 100% 2px no-repeat,#edf2eb}
 .intelligence-map .intelligence-crm-channels{left:50%;top:40px;width:31%;height:52px;border-radius:7px 7px 0 0;text-align:center}
 .intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
@@ -498,7 +498,7 @@ dialog p{color:var(--muted)}
 .intelligence-website-icon{flex:none}
 .intelligence-traffic,.intelligence-clicks{display:block;font-size:.77rem;font-weight:680;line-height:1.2}
 @media(min-width:1000px){
-.intelligence-clicks{position:absolute;top:93px;left:71.5%;transform:translateX(-50%);padding-top:14px}
+.intelligence-clicks{position:absolute;top:42px;left:50%;transform:translateX(-50%);padding-top:14px}
 .intelligence-clicks::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;border:2px solid #5d7968;border-radius:50%;background:#f2f5ef;transform:translate(-50%,-50%)}
 }
 @media(min-width:1000px){
@@ -514,8 +514,8 @@ dialog p{color:var(--muted)}
 .intelligence:has([data-step="fix"][open]) .intelligence-stages li:nth-child(2),
 .intelligence:has([data-step="scale"][open]) .intelligence-coin-stack{outline:2px solid #71947c;outline-offset:2px;border-radius:6px;animation:var(--engine-tap-animation,none) .65s ease-out}
 @keyframes engine-tap-feedback{0%{box-shadow:0 0 0 2px #54746290}100%{box-shadow:0 0 0 10px #54746200}}
-.intelligence-map .intelligence-demand .intelligence-channels{display:flex;justify-content:center;gap:clamp(2px,.45vw,8px);margin-top:3px}
-.intelligence-map .intelligence-demand .intelligence-channels li{position:relative;height:18px}
+.intelligence-map .intelligence-demand .intelligence-channels{display:flex;justify-content:center;gap:clamp(2px,.45vw,8px);margin-top:0}
+.intelligence-map .intelligence-demand .intelligence-channels li{position:relative;height:15px}
 .intelligence-demand .intelligence-channels li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .engine-dashboard .intelligence-demand h4{font-size:.67rem;white-space:nowrap;letter-spacing:-.02em}
 .engine-dashboard .intelligence-demand .intelligence-channels :is(svg,img){width:12px;height:12px}
@@ -714,16 +714,16 @@ THE SOFTWARE.
           <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
-            <path class="journey-route" d="M120 134H147q16 0 16-16V82q0-16 16-16h7m-8-4 8 4-8 4 M278 92v26q0 16 16 16H1072m-8-4 8 4-8 4"/>
+            <path class="journey-route" d="M120 134H185m-8-4 8 4-8 4 M362 134H1072m-8-4 8 4-8 4"/>
             <path class="lifecycle-route" d="M600 65H398q-26 0-26 24v21q0 24 26 24"/>
             <g class="intelligence-flow-dots">
               <animate id="intelligence-flow-start" attributeName="opacity" begin="indefinite" dur="4.6s" from="1" to="1"/>
               <circle class="intelligence-journey-dot" r="3.2" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M345 134H1072"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" path="M362 134H1072"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.15s" dur="3.7s" values="0;.9;.9;0" keyTimes="0;.07;.92;1"/>
               </circle>
               <circle class="intelligence-journey-dot" r="2.6" opacity="0">
-                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M345 134H1072"/>
+                <animateMotion begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" path="M362 134H1072"/>
                 <animate attributeName="opacity" begin="intelligence-flow-start.begin + 0.85s" dur="3.7s" values="0;.72;.72;0" keyTimes="0;.07;.92;1"/>
               </circle>
             </g>
