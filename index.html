@@ -460,10 +460,12 @@ dialog p{color:var(--muted)}
 .engine-dashboard{position:relative;padding:clamp(12px,1.6vw,21px);border:1px solid #737879;border-radius:clamp(22px,3vw,35px);background:linear-gradient(145deg,#282b2c,#101213 45%,#1c1e1f);box-shadow:inset 0 0 0 2px #3e4243,inset 0 0 0 4px #151718,0 14px 30px #1d2a2424,0 3px 6px #1d2a241a}
 .engine-dashboard::before{content:"";position:absolute;top:clamp(6px,.8vw,10.5px);left:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 34%,#58687a,#202b37 45%,#080b10 75%);box-shadow:0 0 0 1px #08090a}
 .engine-dashboard-screen{overflow:hidden;border:1px solid #060707;border-radius:clamp(10px,1.45vw,16px);background:#fafbf9}
-.engine-dashboard-bar{padding:.35rem .7rem 0;background:#f8faf7}
-.engine-dashboard-message{display:flex;align-items:baseline;gap:.45rem;width:fit-content;max-width:100%;padding:.35rem .55rem;border:1px solid #cdd5cc;border-radius:8px;background:#e7ece6}
-.engine-dashboard-demo{color:#40584a;font-size:.66rem;font-weight:650}
-.engine-dashboard-insight{margin:0;color:#354b3e;font-size:.75rem;line-height:1.35}
+.engine-dashboard-bar{padding:.45rem .7rem 0;background:#f8faf7}
+.engine-dashboard-message{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem;padding:.45rem .65rem;border:1px solid #cdd5cc;border-radius:8px;background:#fff;box-shadow:0 2px 6px #24372b12}
+.engine-dashboard-message h3{margin:0 0 .2rem;color:#354b3e;font-size:.81rem;letter-spacing:0}
+.engine-dashboard-insight{margin:0;color:#354b3e;font-size:.74rem;line-height:1.35}
+.engine-dashboard-action{padding:.35rem .55rem;border-radius:5px;background:#e7ece6;color:#253b2d;font-size:.72rem;font-weight:700;text-decoration:none}
+.engine-dashboard-action:hover{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
 .engine-dashboard-message{animation:engine-message-in .45s ease-out both}
 @keyframes engine-message-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
@@ -767,8 +769,11 @@ THE SOFTWARE.
           <div class="engine-dashboard-screen">
           <div class="engine-dashboard-bar">
             <div class="engine-dashboard-message">
-              <span class="engine-dashboard-demo">Demo</span>
-              <p class="engine-dashboard-insight" id="intelligence-title"><strong>Welcome back, John.</strong> You’re generating <strong id="map-insight-revenue">€4</strong> in lifetime revenue for every €1 spent on marketing.</p>
+              <div>
+                <h3 id="intelligence-title"><strong id="map-insight-multiplier">4×</strong> revenue multiplier</h3>
+                <p class="engine-dashboard-insight">Hi John. You’re generating <strong id="map-insight-revenue">€4</strong> in lifetime revenue for every <strong>€1</strong> spent on marketing.</p>
+              </div>
+              <a class="engine-dashboard-action" href="#engine-test">See a test to try</a>
             </div>
           </div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
@@ -894,7 +899,7 @@ THE SOFTWARE.
             <details name="engine-step" data-step="capture"><summary>1. Measure acquisition</summary><p>Compare cost per click and find which paid and CRM channels bring people to the website.</p></details>
             <details name="engine-step" data-step="track"><summary>2. Track website leads</summary><p>Measure how many visits become leads and connect each lead’s source to the contact and deal in HubSpot.</p></details>
             <details name="engine-step" data-step="spot"><summary>3. Find pipeline leaks</summary><p>Measure lead-to-customer conversion and use deal stages and follow-up activity to see where leads get stuck.</p></details>
-            <details name="engine-step" data-step="fix"><summary>4. Test a fix</summary><p>Make one priority change, such as automating follow-up on open deals, and compare conversion before and after.</p></details>
+            <details id="engine-test" name="engine-step" data-step="fix"><summary>4. Test a fix</summary><p>Try automating follow-up for open deals that have gone quiet, then compare how many close before and after the change.</p></details>
             <details name="engine-step" data-step="scale"><summary>5. Scale what works</summary><p>Compare lifetime revenue per euro spent and use it alongside payback time to decide where to invest next.</p></details>
           </div>
         </section>
@@ -1410,6 +1415,10 @@ THE SOFTWARE.
   const engineReturn = document.querySelector('#engine-return');
   const mapRevenue = document.querySelector('#map-revenue');
   const mapInsightRevenue = document.querySelector('#map-insight-revenue');
+  const mapInsightMultiplier = document.querySelector('#map-insight-multiplier');
+  document.querySelector('.engine-dashboard-action').addEventListener('click', () => {
+    document.querySelector('#engine-test').open = true;
+  });
   const engineCurrency = new Intl.NumberFormat('en-IE', {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 2, minimumFractionDigits: 0,
   });
@@ -1432,6 +1441,7 @@ THE SOFTWARE.
       [clicks, visits, leads, customers].forEach((value, index) => {
         diagramCounts[index].textContent = Number.isFinite(value) ? diagramNumber.format(value) : '—';
       });
+      mapInsightMultiplier.textContent = Number.isFinite(ratio) ? `${diagramNumber.format(ratio)}×` : '—';
       mapInsightRevenue.textContent = Number.isFinite(ratio) ? engineCurrency.format(ratio) : '—';
       mapRevenue.textContent = Number.isFinite(ratio) ? (ratio >= 100 ? `€${diagramNumber.format(ratio)}` : engineCurrency.format(ratio)) : '—';
     }
