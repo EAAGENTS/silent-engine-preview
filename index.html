@@ -573,6 +573,11 @@ dialog p{color:var(--muted)}
 .engine-headword{font:700 clamp(1.55rem,3vw,2rem)/1.15 Georgia,serif}
 .engine-definition-label{font-size:.75rem;font-weight:650;color:var(--muted)}
 .engine-definition dd{margin:0;color:var(--muted);max-width:68ch}
+
+.faq-list{max-width:48rem;border-top:1px solid var(--rule)}
+.faq-list details{border-bottom:1px solid var(--rule)}
+.faq-list summary{padding:1rem 0;font-weight:700;cursor:pointer}
+.faq-list p{max-width:66ch;margin:0 0 1rem;color:var(--muted)}
 </style>
 </head>
 <body id="top">
@@ -1058,6 +1063,27 @@ THE SOFTWARE.
             <li>Grove Relay</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="section-intro-band">
+      <div class="wrap"><h2 id="faq-title">Frequently asked questions</h2></div>
+    </div>
+    <div class="wrap">
+      <div class="faq-list">
+        <details open>
+          <summary>What does Silent Engine do?</summary>
+          <p>We help companies connect marketing and sales in HubSpot so they can see what brings in customers, where deals get stuck, and what to improve first. We advise on revenue operations and implement marketing improvements such as paid campaigns and automated follow-up.</p>
+        </details>
+        <details>
+          <summary>What have the founders worked on?</summary>
+          <p>Camila and Dennis have worked hands-on with startups and multinationals. Their experience includes managing paid ads, running website migrations, setting up and improving CRMs, and working with sales teams to define and measure their pipelines. They’ve also connected the tools behind those workflows and built dashboards to track what’s working.</p>
+        </details>
+        <details>
+          <summary>What happens in an Engine Audit?</summary>
+          <p>Over two weeks, we review your HubSpot setup and how leads move through your pipeline. You’ll come away with a prioritized plan and a discussion of what to tackle first.</p>
+        </details>
       </div>
     </div>
   </section>
