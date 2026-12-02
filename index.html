@@ -469,7 +469,7 @@ dialog p{color:var(--muted)}
 .engine-dashboard::after{content:"";position:absolute;inset:0;border-radius:inherit;backdrop-filter:blur(2.5px);mask-image:linear-gradient(#000 22%,transparent 41%);pointer-events:none}
 .engine-dashboard-screen{z-index:1}
 .engine-dashboard-glint{display:block;position:absolute;z-index:1;left:23%;bottom:13.2%;width:45%;height:2px;background:linear-gradient(90deg,transparent,#bd95568c 36%,#e5c69066 53%,transparent);pointer-events:none}
-.engine-dashboard-screen{position:absolute;inset:36.55% 17.94% 14.57% 17.8%;display:grid;grid-template-rows:auto minmax(0,1fr);border:0;border-radius:5px}
+.engine-dashboard-screen{position:absolute;inset:36.55% 17.94% 14.57% 17.8%;container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr);border:0;border-radius:5px}
 .engine-dashboard .intelligence-map{align-self:center;height:252px}
 .engine-dashboard .intelligence-map h4{font-size:.78rem}
 .engine-dashboard .intelligence-channels,.engine-dashboard .intelligence-stages{font-size:.75rem}
@@ -541,7 +541,14 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-website{z-index:auto;left:35.75%;transform:none}
 .intelligence-map .intelligence-website::before{z-index:2}
 }
-@media(min-width:1150px){.engine-dashboard .intelligence-map{top:12px}}
+@media(min-width:1150px){
+.engine-dashboard .intelligence-map{top:clamp(0px,calc(20cqw - 135px),12px)}
+.engine-dashboard .intelligence-map h4,
+.engine-dashboard .intelligence-map .intelligence-stages,
+.engine-dashboard .intelligence-map :is(.intelligence-traffic,.intelligence-clicks){font-size:clamp(.65rem,1.66cqw,.78rem)}
+.engine-dashboard .intelligence-map .intelligence-demand .intelligence-channels{gap:clamp(2px,.4cqw,3px)}
+.engine-dashboard .intelligence-demand .intelligence-channels :is(svg,img){width:clamp(12px,2.1cqw,15px);height:clamp(12px,2.1cqw,15px)}
+}
 
 .case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
 .case-card{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;padding:clamp(1rem,2.4vw,1.6rem);border:1px solid var(--rule);border-radius:8px;background:#fff}
@@ -723,7 +730,7 @@ dialog p{color:var(--muted)}
     <div class="wrap">
       <dl class="engine-definition">
         <dt><dfn class="engine-headword">revenue engine</dfn> <span class="engine-pronunciation" aria-hidden="true">/ˈrɛv.ə.nuː ˈɛn.dʒɪn/</span> <em class="engine-word-class">noun</em></dt>
-        <dd>A repeatable system that connects marketing and sales to win customers and grow revenue more predictably. It uses data from each cycle to improve the next.</dd>
+        <dd>A repeatable system that connects marketing and sales to turn spend, content, and follow-up into customers and more predictable revenue. Each cycle shows what to improve and where to invest next.</dd>
       </dl>
       <section class="intelligence" id="engine-intelligence" aria-labelledby="intelligence-title">
         <!-- Channel icons from Bootstrap Icons (MIT).
