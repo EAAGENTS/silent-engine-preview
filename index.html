@@ -551,6 +551,12 @@ dialog p{color:var(--muted)}
 .case-card .case-result{color:inherit;font-weight:650}
 .case-result strong{display:block;color:#335944;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.1}
 .case-card a{margin-top:auto;padding-top:.45rem;color:inherit;font-size:.86rem;font-weight:650;text-underline-offset:.2em}
+
+.engine-definition{max-width:48rem;margin:0 0 clamp(1.5rem,3vw,2.4rem);padding-left:clamp(.85rem,2vw,1.4rem);border-left:2px solid #a68a58}
+.engine-definition dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .75rem;margin-bottom:.5rem}
+.engine-headword{font:700 clamp(1.55rem,3vw,2rem)/1.15 Georgia,serif}
+.engine-pronunciation,.engine-word-class{font-size:.875rem;color:var(--muted)}
+.engine-definition dd{margin:0;color:var(--muted);max-width:68ch}
 </style>
 </head>
 <body id="top">
@@ -715,6 +721,10 @@ dialog p{color:var(--muted)}
       </div>
     </div>
     <div class="wrap">
+      <dl class="engine-definition">
+        <dt><dfn class="engine-headword">growth engine</dfn> <span class="engine-pronunciation" aria-hidden="true">/ɡroʊθ ˈɛn.dʒɪn/</span> <em class="engine-word-class">noun</em></dt>
+        <dd>A repeatable system that turns inputs such as time, budget, content, or product features into predictable customer acquisition and revenue. It uses feedback from each cycle to improve the next and keep producing results over time.</dd>
+      </dl>
       <section class="intelligence" id="engine-intelligence" aria-labelledby="intelligence-title">
         <!-- Channel icons from Bootstrap Icons (MIT).
 The MIT License (MIT)
