@@ -494,7 +494,7 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
 .intelligence-map .intelligence-demand{left:15.5%;top:76px;width:15%;height:100px;text-align:center;background:linear-gradient(#edf2eb 57px,#fff 57px)}
-.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:46px;background:#dfe9df;border-radius:7px 7px 0 0;text-align:center}
+.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:46px;background:#dfe9df;border-radius:0;text-align:center}
 .intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
@@ -578,6 +578,21 @@ dialog p{color:var(--muted)}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{padding:1rem 0;font-weight:700;cursor:pointer}
 .faq-list p{max-width:66ch;margin:0 0 1rem;color:var(--muted)}
+
+.intelligence-hubspot-title{display:flex;align-items:center;gap:.35rem;margin:0;font-size:.8rem}
+.intelligence-hubspot-title img{flex:none}
+@media(min-width:1000px){
+.intelligence-hubspot{display:contents}
+.intelligence-map .intelligence-hubspot-title{position:absolute;left:53%;top:5px;width:31%;height:27px;justify-content:center;border:1px solid #a3b5a5;border-radius:7px 7px 0 0;background:#edf2eb;font-size:.78rem}
+.intelligence-map .intelligence-crm h4{padding-top:0;justify-content:center;height:57px}
+}
+@media(min-width:1150px){
+.engine-dashboard .intelligence-map{align-self:safe center}
+}
+@media(max-width:999px){
+.intelligence-hubspot{display:grid;grid-column:1/-1}
+.intelligence-hubspot-title{padding:0 0 .4rem 1rem;border-left:2px solid #779282}
+}
 </style>
 </head>
 <body id="top">
@@ -830,25 +845,28 @@ THE SOFTWARE.
             </ul>
             <span class="intelligence-clicks">Clicks<span class="intelligence-metric" id="map-clicks"></span></span>
           </div>
-          <div class="intelligence-crm-channels">
-            <h4>CRM</h4>
-            <ul class="intelligence-channels">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></li>
-            </ul>
-          </div>
           <div class="intelligence-website">
             <h4>Website<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 9h18M6 7h1m2 0h1"/></svg></h4>
             <span class="intelligence-traffic">Traffic<span class="intelligence-metric" id="map-traffic"></span></span>
           </div>
-          <div class="intelligence-crm">
-            <h4>HubSpot<img src="hubspot-mark.png" width="15" height="15" alt=""></h4>
+          <div class="intelligence-hubspot" role="group" aria-labelledby="map-hubspot-title">
+            <h4 id="map-hubspot-title" class="intelligence-hubspot-title"><img src="hubspot-mark.png" width="15" height="15" alt="">HubSpot</h4>
+            <div class="intelligence-crm-channels">
+              <h4>Follow-up</h4>
+              <ul class="intelligence-channels">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.1-4a8.5 8.5 0 1 1 15.4-4.8Z"/><path d="M9.2 8.2c-.8-.6-1.9.8-1.4 2.1 1 2.6 2.6 4.2 5.3 5.1 1.3.4 2.7-.7 2.1-1.5l-1.9-1c-.4-.2-.7.5-1.1.4-.9-.4-1.8-1.2-2.2-2.1-.2-.4.6-.8.4-1.1Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></li>
+              </ul>
+            </div>
+            <div class="intelligence-crm">
+              <h4>Sales</h4>
+            </div>
+            <ol class="intelligence-stages" role="list" aria-label="HubSpot lifecycle stages">
+              <li>Lead<span class="intelligence-metric" id="map-leads"></span></li>
+              <li>Opportunity</li>
+              <li>Customer<span class="intelligence-metric" id="map-customers"></span></li>
+            </ol>
           </div>
-          <ol class="intelligence-stages" role="list" aria-label="HubSpot lifecycle stages">
-            <li>Lead<span class="intelligence-metric" id="map-leads"></span></li>
-            <li>Opportunity</li>
-            <li>Customer<span class="intelligence-metric" id="map-customers"></span></li>
-          </ol>
           <div class="intelligence-revenue">
             <h4><span class="intelligence-coin-stack"><span class="intelligence-coin" id="map-revenue">€4</span></span> Revenue</h4>
           </div>
