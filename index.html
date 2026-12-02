@@ -267,6 +267,7 @@ h3{font-size:1.5rem;margin-bottom:.65rem}
 .packages .card li::before{content:"";width:.63rem;height:.37rem;margin-inline:.08rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.14rem) rotate(-45deg)}
 .card li+li{margin-top:.45rem}
 .card .btn{margin-top:auto;align-self:flex-start}
+.founder-note{max-width:65ch;margin:0 0 1.25rem;color:var(--muted)}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .founder{display:grid;grid-template-columns:clamp(64px,8vw,96px) minmax(0,1fr);align-items:center;align-content:start;gap:clamp(.85rem,2.2vw,1.5rem)}
 .founder-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;clip-path:circle(48%)}
@@ -391,6 +392,7 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-revenue p{margin:.2rem auto 0;max-width:12ch}
 .engine-walkthrough{margin-top:clamp(1.5rem,3vw,2.35rem)}
 .engine-walkthrough h3{margin-bottom:.7rem;font-size:clamp(1.15rem,2vw,1.4rem)}
+.engine-walkthrough>.section-copy{max-width:75ch;margin-bottom:.85rem}
 .engine-walkthrough-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.48rem}
 .engine-walkthrough details{min-width:0;align-self:start;border:1px solid var(--rule);border-radius:6px;background:#fff}
 .engine-walkthrough summary{padding:.65rem;font-size:.84rem;font-weight:650;cursor:pointer}
@@ -730,7 +732,6 @@ dialog p{color:var(--muted)}
     <div class="section-intro-band">
       <div class="wrap intro">
         <div><p class="eyebrow">Our approach</p><h2 id="approach-title">Your HubSpot revenue engine</h2></div>
-        <p>We link marketing spend to sales, then use the data to fix pipeline leaks and grow revenue more predictably.</p>
       </div>
     </div>
     <div class="wrap">
@@ -893,6 +894,7 @@ THE SOFTWARE.
         </details>
         <section class="engine-walkthrough" aria-labelledby="walkthrough-title">
           <h3 id="walkthrough-title">How we improve the engine</h3>
+          <p class="section-copy">We link marketing spend to sales, then use the data to fix pipeline leaks and grow revenue more predictably.</p>
           <div class="engine-walkthrough-steps">
             <details name="engine-step" data-step="capture"><summary>1. Measure acquisition</summary><p>Compare cost per click and find which paid and CRM channels bring people to the website.</p></details>
             <details name="engine-step" data-step="track"><summary>2. Track website leads</summary><p>Measure how many visits become leads and connect each lead’s source to the contact and deal in HubSpot.</p></details>
@@ -918,7 +920,6 @@ THE SOFTWARE.
     <div class="section-intro-band">
       <div class="wrap intro">
         <div><p class="eyebrow">Results</p><h2 id="case-studies-title">Case studies</h2></div>
-        <p>How to grow revenue by connecting marketing and sales in HubSpot.</p>
       </div>
     </div>
     <div class="wrap">
@@ -951,7 +952,6 @@ THE SOFTWARE.
     <div class="section-intro-band">
       <div class="wrap intro">
         <div><p class="eyebrow">Packages &amp; pricing</p><h2 id="packages-title">How we can work together</h2></div>
-        <p>Find what’s costing you deals, fix it, and scale what works.</p>
       </div>
     </div>
     <div class="wrap">
@@ -990,10 +990,10 @@ THE SOFTWARE.
     <div class="section-intro-band">
       <div class="wrap intro">
         <div><p class="eyebrow">Founder-led</p><h2 id="team-title">Meet the founders</h2></div>
-        <p>Work directly with us from first call to implementation.</p>
       </div>
     </div>
     <div class="wrap">
+      <p class="founder-note">Hi, we’re Camila and Dennis. We’d love to hear what you’re building and where you want to grow. We run a boutique agency, so you’ll work directly with us from the first call through implementation.</p>
       <div class="team-grid">
         <article class="card founder">
           <img class="founder-portrait" src="camilla-office-slate.webp" width="400" height="400" loading="lazy" decoding="async" alt="">
@@ -1017,7 +1017,7 @@ THE SOFTWARE.
         </article>
       </div>
       <div class="founder-cta">
-        <h3>Tell us about your challenges</h3>
+        <h3>Tell us your challenges and goals</h3>
         <p>We’ll talk through what’s blocking your growth, explore possible solutions, and see if we’re a good fit to help.</p>
         <button class="btn" type="button" data-book data-book-discovery>Book a free discovery call</button>
       </div>
