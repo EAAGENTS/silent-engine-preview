@@ -460,8 +460,9 @@ dialog p{color:var(--muted)}
 .engine-dashboard{position:relative;padding:clamp(12px,1.6vw,21px);border:1px solid #737879;border-radius:clamp(22px,3vw,35px);background:linear-gradient(145deg,#282b2c,#101213 45%,#1c1e1f);box-shadow:inset 0 0 0 2px #3e4243,inset 0 0 0 4px #151718,0 14px 30px #1d2a2424,0 3px 6px #1d2a241a}
 .engine-dashboard::before{content:"";position:absolute;top:clamp(6px,.8vw,10.5px);left:50%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 34%,#58687a,#202b37 45%,#080b10 75%);box-shadow:0 0 0 1px #08090a}
 .engine-dashboard-screen{overflow:hidden;border:1px solid #060707;border-radius:clamp(10px,1.45vw,16px);background:#fafbf9}
-.engine-dashboard-bar{padding:.55rem .9rem;border-bottom:1px solid #cdd5cc;background:#e7ece6}
+.engine-dashboard-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .85rem;padding:.55rem .9rem;border-bottom:1px solid #cdd5cc;background:#e7ece6}
 .intelligence .engine-dashboard-bar h3{margin:0;font-size:.86rem;letter-spacing:0}
+.engine-dashboard-insight{margin:0;color:#354b3e;font-size:.78rem;line-height:1.35}
 .engine-dashboard .intelligence-map::before{inset:0;border:0;border-radius:0;background:#f8faf7}
 @media(min-width:1150px){
 .engine-dashboard{aspect-ratio:1.74;padding:0;border:0;border-radius:14px;background:#242527 url("engine-manhattan-office.webp") center / 100% 100% no-repeat;box-shadow:none}
@@ -759,7 +760,10 @@ THE SOFTWARE.
         <div class="engine-dashboard">
           <span class="engine-dashboard-glint" aria-hidden="true"></span>
           <div class="engine-dashboard-screen">
-          <div class="engine-dashboard-bar"><h3 id="intelligence-title">From marketing spend to revenue</h3></div>
+          <div class="engine-dashboard-bar">
+            <h3 id="intelligence-title">Revenue overview</h3>
+            <p class="engine-dashboard-insight">Example: <strong id="map-insight-revenue">€4</strong> in lifetime revenue per €1 of marketing spend.</p>
+          </div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
           <svg class="intelligence-routes" viewBox="0 0 1200 252" preserveAspectRatio="none" aria-hidden="true">
             <path class="journey-route" d="M138 134H1062"/>
@@ -1398,6 +1402,7 @@ THE SOFTWARE.
   const engineCohortRevenue = document.querySelector('#engine-cohort-revenue');
   const engineReturn = document.querySelector('#engine-return');
   const mapRevenue = document.querySelector('#map-revenue');
+  const mapInsightRevenue = document.querySelector('#map-insight-revenue');
   const engineCurrency = new Intl.NumberFormat('en-IE', {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 2, minimumFractionDigits: 0,
   });
@@ -1420,6 +1425,7 @@ THE SOFTWARE.
       [clicks, visits, leads, customers].forEach((value, index) => {
         diagramCounts[index].textContent = Number.isFinite(value) ? diagramNumber.format(value) : '—';
       });
+      mapInsightRevenue.textContent = Number.isFinite(ratio) ? engineCurrency.format(ratio) : '—';
       mapRevenue.textContent = Number.isFinite(ratio) ? (ratio >= 100 ? `€${diagramNumber.format(ratio)}` : engineCurrency.format(ratio)) : '—';
     }
     engineCost.value = customers > 0 ? engineCurrency.format(spend / customers) : '—';
