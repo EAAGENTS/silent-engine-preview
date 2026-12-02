@@ -465,8 +465,6 @@ dialog p{color:var(--muted)}
 .engine-dashboard-message{display:grid;justify-items:start;gap:.3rem;padding:.45rem .65rem;border:1px solid #cdd5cc;border-radius:8px;background:#fff;box-shadow:0 2px 6px #24372b12}
 .engine-dashboard-message h3{margin:0 0 .2rem;color:#354b3e;font-size:.81rem;letter-spacing:0}
 .engine-dashboard-insight{margin:0;color:#354b3e;font-size:.74rem;line-height:1.35}
-.engine-dashboard-action{padding:.23rem .55rem;border-radius:999px;background:#e7ece6;color:#253b2d;font-size:.72rem;font-weight:700;text-decoration:none}
-.engine-dashboard-action:hover{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
 .engine-dashboard-message{animation:engine-message-in .45s ease-out both}
 @keyframes engine-message-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
@@ -494,7 +492,7 @@ dialog p{color:var(--muted)}
 @media(min-width:1000px){
 .intelligence-map .intelligence-demand,.intelligence-map .intelligence-crm-channels{top:40px;padding:6px 5px;border:1px solid #a3b5a5;border-radius:7px;background:#edf2eb}
 .intelligence-map .intelligence-demand{left:15.5%;top:76px;width:15%;height:100px;text-align:center;background:linear-gradient(#edf2eb 57px,#fff 57px)}
-.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:46px;background:#f4f7f2;border-radius:0;text-align:center}
+.intelligence-map .intelligence-crm-channels{left:53%;top:31px;width:31%;height:46px;background:#edf2eb;border-radius:0;text-align:center}
 .intelligence-map .intelligence-crm{border-top-left-radius:0;border-top-right-radius:0}
 .intelligence-map .intelligence-crm-channels h4 span{display:inline}
 .intelligence-map .intelligence-crm-channels .intelligence-channels{display:flex;justify-content:center;gap:.8rem;margin-top:3px}
@@ -551,7 +549,7 @@ dialog p{color:var(--muted)}
 .intelligence-map .intelligence-website::before{z-index:2}
 }
 @media(min-width:1150px){
-.engine-dashboard .intelligence-map{top:clamp(4px,calc(20cqw - 131px),16px)}
+.engine-dashboard .intelligence-map{top:clamp(20px,calc(20cqw - 115px),32px)}
 .engine-dashboard .intelligence-map h4,
 .engine-dashboard .intelligence-map .intelligence-stages,
 .engine-dashboard .intelligence-map :is(.intelligence-traffic,.intelligence-clicks){font-size:clamp(.65rem,1.66cqw,.78rem)}
@@ -790,9 +788,8 @@ THE SOFTWARE.
             <div class="engine-dashboard-message">
               <div>
                 <h3 id="intelligence-title"><strong id="map-insight-multiplier">4×</strong> multiplier</h3>
-                <p class="engine-dashboard-insight">Hi John, you’re getting <strong id="map-insight-revenue">€4</strong> in lifetime revenue for every <strong>€1</strong> spent on marketing.</p>
+                <p class="engine-dashboard-insight">Hi John, you’re generating <strong id="map-insight-revenue">€4</strong> in revenue for every <strong>€1</strong> spent on marketing.</p>
               </div>
-              <a class="engine-dashboard-action" href="#engine-test">See a test to try</a>
             </div>
           </div>
         <figure class="intelligence-map" aria-label="Customer journey from marketing spend to revenue">
@@ -1460,9 +1457,6 @@ THE SOFTWARE.
   const mapRevenue = document.querySelector('#map-revenue');
   const mapInsightRevenue = document.querySelector('#map-insight-revenue');
   const mapInsightMultiplier = document.querySelector('#map-insight-multiplier');
-  document.querySelector('.engine-dashboard-action').addEventListener('click', () => {
-    document.querySelector('#engine-test').open = true;
-  });
   const engineCurrency = new Intl.NumberFormat('en-IE', {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 2, minimumFractionDigits: 0,
   });
